@@ -263,7 +263,7 @@ weeCommerce backend is accessible on port 3000 and the frontend is accessible on
 
 11. Create an admin user by navigating to hostname:3000/sign-up
 
-12. Open backend/pages/App.js and uncomment this line to secure the backend:
+12. Open backend/pages/sign-up.js and uncomment this line to secure the backend:
 ```
 if (process.env.NODE_ENV === 'production') return { notFound: true };
 ```

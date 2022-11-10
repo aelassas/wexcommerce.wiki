@@ -162,12 +162,12 @@ NEXT_PUBLIC_WC_CDN_PRODUCTS
 NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS
 ```
 
-8. Configure nginx:
+8. Configure NGINX:
 ```
 sudo nano /etc/nginx/sites-available/default
 ```
 
-Change the configuration as follows for the frontend:
+Change the configuration as follows for the frontend (NGINX reverse proxy):
 ```
 server {
     #listen 443 http2 ssl default_server;
@@ -203,7 +203,7 @@ If you want to enable SSL, uncomment these lines:
 #ssl_certificate /etc/ssl/weecommerce.pem;
 ```
 
-Change the configuration as follows for the backend:
+Change the configuration as follows for the backend (NGINX reverse proxy):
 ```
 server {
     #listen 3000 http2 ssl default_server;

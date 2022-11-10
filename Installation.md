@@ -268,4 +268,9 @@ weeCommerce backend is accessible on port 3000 and the frontend is accessible on
 if (process.env.NODE_ENV === 'production') return { notFound: true };
 ```
 
+13. Redeploy weeCommerce backend:
+```
+wc-deploy backend
+```
+
 You can change language and currency from settings page from the backend.

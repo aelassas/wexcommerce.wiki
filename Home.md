@@ -1,4 +1,13 @@
-Welcome to the weeCommerce wiki!
+weeCommerce is an eCommerce platform built on top of Next.js.
 
-* [Installation](https://github.com/aelassas/weecommerce/wiki/Installation)
-* [Run from code](https://github.com/aelassas/weecommerce/wiki/Run-from-code)
+weeCommerce was built on top of Next.js to be optmized for SEO so that products can be indexed by search engines.
+
+# Features
+
+* Stock management
+* Order management
+* Client management
+* Multiple payment methods (Credit Card, Cash On Delivery, Wire Transfer)
+* Multiple delivery methods (Home delivery, Store withdrawal)
+* Multiple language support (English, French)
+* Responsive backend and frontend

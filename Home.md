@@ -1,3 +1,7 @@
+<p align="center">
+<img alt="" src="https://weecommerce.github.io/content/weecommerce.png" />
+</p>
+
 weeCommerce is an eCommerce platform built on top of Next.js.
 
 weeCommerce was built on top of Next.js to be optmized for SEO so that products can be indexed by search engines.

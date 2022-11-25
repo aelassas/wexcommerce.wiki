@@ -1,5 +1,5 @@
 <p align="center">
-<img alt="" src="https://weecommerce.github.io/content/weecommerce.png" />
+<img alt="" src="https://wexcommerce.github.io/content/wexcommerce.png" />
 </p>
 
 weeCommerce is an eCommerce platform built on top of Next.js.

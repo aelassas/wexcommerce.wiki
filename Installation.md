@@ -45,55 +45,55 @@ sudo systemctl status mongod.service
 
 ## Instructions
 
-1. Clone weeCommerce repo:
+1. Clone wexCommerce repo:
 ```
 cd /opt
-sudo git clone https://github.com/aelassas/weecommerce.git
+sudo git clone https://github.com/aelassas/wexcommerce.git
 ```
 
 2. Add permissions:
 ```
-sudo chown -R $USER:$USER /opt/weecommerce
-sudo chmod -R +x /opt/weecommerce/__scripts
+sudo chown -R $USER:$USER /opt/wexcommerce
+sudo chmod -R +x /opt/wexcommerce/__scripts
 ```
 
 3. Create deployment shortcut:
 ```
-sudo ln -s /opt/weecommerce/__scripts/wc-deploy.sh /usr/local/bin/wc-deploy
+sudo ln -s /opt/wexcommerce/__scripts/wc-deploy.sh /usr/local/bin/wc-deploy
 ```
 
-4. Create weeCommerce services:
+4. Create wexCommerce services:
 ```
-sudo cp /opt/weecommerce/__services/weecommerce.service /etc/systemd/system
-sudo systemctl enable weecommerce.service
+sudo cp /opt/wexcommerce/__services/wexcommerce.service /etc/systemd/system
+sudo systemctl enable wexcommerce.service
 
-sudo cp /opt/weecommerce/__services/weecommerce-backend.service /etc/systemd/system
-sudo systemctl enable weecommerce-backend.service
+sudo cp /opt/wexcommerce/__services/wexcommerce-backend.service /etc/systemd/system
+sudo systemctl enable wexcommerce-backend.service
 
-sudo cp /opt/weecommerce/__services/weecommerce-frontend.service /etc/systemd/system
-sudo systemctl enable weecommerce-frontend.service
+sudo cp /opt/wexcommerce/__services/wexcommerce-frontend.service /etc/systemd/system
+sudo systemctl enable wexcommerce-frontend.service
 ```
 
-5. Add /opt/weecommerce/api/.env file:
+5. Add /opt/wexcommerce/api/.env file:
 
 ```
 NODE_ENV = production
 WC_PORT = 4004
 WC_HTTPS = false
-WC_PRIVATE_KEY = /etc/ssl/weecommerce.key
-WC_CERTIFICATE = /etc/ssl/weecommerce.crt
+WC_PRIVATE_KEY = /etc/ssl/wexcommerce.key
+WC_CERTIFICATE = /etc/ssl/wexcommerce.crt
 WC_DB_HOST = 127.0.0.1
 WC_DB_PORT = 27017
 WC_DB_SSL = false
-WC_DB_SSL_KEY = /etc/ssl/weecommerce.key
-WC_DB_SSL_CERT = /etc/ssl/weecommerce.crt
-WC_DB_SSL_CA = /etc/ssl/weecommerce.ca.pem
+WC_DB_SSL_KEY = /etc/ssl/wexcommerce.key
+WC_DB_SSL_CERT = /etc/ssl/wexcommerce.crt
+WC_DB_SSL_CA = /etc/ssl/wexcommerce.ca.pem
 WC_DB_DEBUG = true
-WC_DB_APP_NAME = weecommerce
+WC_DB_APP_NAME = wexcommerce
 WC_DB_AUTH_SOURCE = admin
 WC_DB_USERNAME = admin
 WC_DB_PASSWORD = PASSWORD
-WC_DB_NAME = weecommerce
+WC_DB_NAME = wexcommerce
 WC_JWT_SECRET = PASSWORD
 WC_JWT_EXPIRE_AT = 86400
 WC_TOKEN_EXPIRE_AT = 86400
@@ -101,10 +101,10 @@ WC_SMTP_HOST = in-v3iljet.com
 WC_SMTP_PORT = 587
 WC_SMTP_USER = USER
 WC_SMTP_PASS = PASSWORD
-WC_SMTP_FROM = admin@weecommerce.com
-WC_ADMIN_EMAIL = admin@weecommerce.com
-WC_CDN_PRODUCTS = /var/www/cdn/weecommerce/products
-WC_CDN_TEMP_PRODUCTS =  /var/www/cdn/weecommerce/temp/products
+WC_SMTP_FROM = admin@wexcommerce.com
+WC_ADMIN_EMAIL = admin@wexcommerce.com
+WC_CDN_PRODUCTS = /var/www/cdn/wexcommerce/products
+WC_CDN_TEMP_PRODUCTS =  /var/www/cdn/wexcommerce/temp/products
 WC_BACKEND_HOST = http://localhost:8002/
 WC_FRONTEND_HOST = http://localhost:8001/
 WC_DEFAULT_LANGUAGE = en
@@ -129,12 +129,12 @@ WC_PRIVATE_KEY
 WC_CERTIFICATE
 ```
 
-6. Add /opt/weecommerce/backend/.env file:
+6. Add /opt/wexcommerce/backend/.env file:
 ```
 NEXT_PUBLIC_WC_API_HOST = http://localhost:4004
 NEXT_PUBLIC_WC_PAGE_SIZE = 30
-NEXT_PUBLIC_WC_CDN_PRODUCTS = http://localhost/cdn/weecommerce/products
-NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS = http://localhost/cdn/weecommerce/temp/products
+NEXT_PUBLIC_WC_CDN_PRODUCTS = http://localhost/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS = http://localhost/cdn/wexcommerce/temp/products
 NEXT_PUBLIC_WC_APP_TYPE = backend
 ```
 
@@ -146,12 +146,12 @@ NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS
 ```
 
 
-7. Add /opt/weecommerce/frontend/.env file:
+7. Add /opt/wexcommerce/frontend/.env file:
 ```
 NEXT_PUBLIC_WC_API_HOST = http://localhost:4004
 NEXT_PUBLIC_WC_PAGE_SIZE = 30
-NEXT_PUBLIC_WC_CDN_PRODUCTS = http://localhost/cdn/weecommerce/products
-NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS = http://localhost/cdn/weecommerce/temp/products
+NEXT_PUBLIC_WC_CDN_PRODUCTS = http://localhost/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS = http://localhost/cdn/wexcommerce/temp/products
 NEXT_PUBLIC_WC_APP_TYPE = frontend
 ```
 
@@ -174,11 +174,11 @@ server {
     listen 80 default_server;
     server_name _;
     
-    #ssl_certificate_key /etc/ssl/weecommerce.key;
-    #ssl_certificate /etc/ssl/weecommerce.pem;
+    #ssl_certificate_key /etc/ssl/wexcommerce.key;
+    #ssl_certificate /etc/ssl/wexcommerce.pem;
 
-    access_log /var/log/nginx/weecommerce.frontend.access.log;
-    error_log /var/log/nginx/weecommerce.frontend.error.log;
+    access_log /var/log/nginx/wexcommerce.frontend.access.log;
+    error_log /var/log/nginx/wexcommerce.frontend.error.log;
 
     location / {
       # reverse proxy for next server
@@ -199,8 +199,8 @@ server {
 If you want to enable SSL, uncomment these lines:
 ```
 #listen 443 http2 ssl default_server;
-#ssl_certificate_key /etc/ssl/weecommerce.key;
-#ssl_certificate /etc/ssl/weecommerce.pem;
+#ssl_certificate_key /etc/ssl/wexcommerce.key;
+#ssl_certificate /etc/ssl/wexcommerce.pem;
 ```
 
 Change the configuration as follows for the backend (NGINX reverse proxy):
@@ -210,13 +210,13 @@ server {
     listen 3000 default_server;
     server_name _;
 
-    #ssl_certificate_key /etc/ssl/weecommerce.key;
-    #ssl_certificate /etc/ssl/weecommerce.pem;
+    #ssl_certificate_key /etc/ssl/wexcommerce.key;
+    #ssl_certificate /etc/ssl/wexcommerce.pem;
 
     #error_page 497 301 =307 https://$host:$server_port$request_uri;
 
-    access_log /var/log/nginx/weecommerce.backend.access.log;
-    error_log /var/log/nginx/weecommerce.backend.error.log;
+    access_log /var/log/nginx/wexcommerce.backend.access.log;
+    error_log /var/log/nginx/wexcommerce.backend.error.log;
 
     location / {
       # reverse proxy for next server
@@ -233,8 +233,8 @@ server {
 If you want to enable SSL, uncomment these lines:
 ```
 #listen 3000 http2 ssl default_server;
-#ssl_certificate_key /etc/ssl/weecommerce.key;
-#ssl_certificate /etc/ssl/weecommerce.pem;
+#ssl_certificate_key /etc/ssl/wexcommerce.key;
+#ssl_certificate /etc/ssl/wexcommerce.pem;
 #error_page 497 301 =307 https://$host:$server_port$request_uri;
 ```
 
@@ -245,7 +245,7 @@ sudo systemctl restart nginx.service
 sudo systemctl status nginx.service
 ```
 
-9. enable firewall and open weeCommerce ports:
+9. enable firewall and open wexCommerce ports:
 ```
 sudo ufw enable
 sudo ufw allow 4004/tcp
@@ -254,12 +254,12 @@ sudo ufw allow 443/tcp
 sudo ufw allow 3000/tcp
 ```
 
-10. Deploy weeCommerce:
+10. Deploy wexCommerce:
 ```
 wc-deploy all
 ```
 
-weeCommerce backend is accessible on port 3000 and the frontend is accessible on port 80 or 443 if SSL is enabled.
+wexCommerce backend is accessible on port 3000 and the frontend is accessible on port 80 or 443 if SSL is enabled.
 
 11. Create an admin user by navigating to hostname:3000/sign-up
 
@@ -268,7 +268,7 @@ weeCommerce backend is accessible on port 3000 and the frontend is accessible on
 if (process.env.NODE_ENV === 'production') return { notFound: true };
 ```
 
-13. Redeploy weeCommerce backend:
+13. Redeploy wexCommerce backend:
 ```
 wc-deploy backend
 ```

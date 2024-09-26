@@ -2,7 +2,7 @@
 <img alt="" src="https://wexcommerce.github.io/content/wexcommerce.png" />
 </p>-->
 
-wexCommerce is an eCommerce platform built with Next.js.
+wexCommerce is an eCommerce platform optimized for SEO with multiple interesting features.
 
 # Features
 

@@ -1,5 +1,3 @@
-# Overview
-
 ## Frontend
 
 ![Frontend](https://wexcommerce.github.io/content/frontend-0-tiny.png)

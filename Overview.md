@@ -2,6 +2,7 @@
 
 ## Frontend
 
+![Frontend](https://wexcommerce.github.io/content/frontend-0-tiny.png)
 ![Frontend](https://wexcommerce.github.io/content/frontend-1.png)
 ![Frontend](https://wexcommerce.github.io/content/frontend-7-bis.png)
 ![Frontend](https://wexcommerce.github.io/content/frontend-8-bis.png)

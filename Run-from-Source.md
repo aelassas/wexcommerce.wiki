@@ -2,12 +2,11 @@ Below are the instructions to run wexCommerce from code.
 
 # Prerequisites
 
-Install git, Node.js, nginx on Linux or IIS on Windows, MongoDB and mongosh.
+1. Install [git](https://github.com/git-guides/install-git), [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall), [NGINX](https://ubuntu.com/tutorials/install-and-configure-nginx#1-overview) or [IIS](https://www.iis.net/), [MongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/install/). If you want to use [MongoDB Atlas](https://www.mongodb.com/atlas/database), you can skip installing and configuring MongoDB.
 
-Configure MongoDB:
+2. Configure MongoDB:
 ```
 mongosh
-
 ```
 Create admin user:
 ```
@@ -15,7 +14,7 @@ db = db.getSiblingDB('admin')
 db.createUser({ user: "admin" , pwd: "PASSWORD", roles: ["userAdminAnyDatabase", "dbAdminAnyDatabase", "readWriteAnyDatabase"]})
 ```
 
-Replace PASSWORD with a strong password.
+Replace `PASSWORD` with a strong password.
 
 Secure MongoDB by changing mongod.conf as follows:
 ```
@@ -39,82 +38,162 @@ sudo git clone https://github.com/aelassas/wexcommerce.git
 2. Add api/.env file:
 
 ```
-NODE_ENV = development
-WC_PORT = 4004
-WC_HTTPS = false
-WC_PRIVATE_KEY = /etc/ssl/wexcommerce.key
-WC_CERTIFICATE = /etc/ssl/wexcommerce.crt
-WC_DB_HOST = 127.0.0.1
-WC_DB_PORT = 27017
-WC_DB_SSL = false
-WC_DB_SSL_KEY = /etc/ssl/wexcommerce.key
-WC_DB_SSL_CERT = /etc/ssl/wexcommerce.crt
-WC_DB_SSL_CA = /etc/ssl/wexcommerce.ca.pem
-WC_DB_DEBUG = true
-WC_DB_APP_NAME = wexcommerce
-WC_DB_AUTH_SOURCE = admin
-WC_DB_USERNAME = admin
-WC_DB_PASSWORD = PASSWORD
-WC_DB_NAME = wexcommerce
-WC_JWT_SECRET = PASSWORD
-WC_JWT_EXPIRE_AT = 86400
-WC_TOKEN_EXPIRE_AT = 86400
-WC_SMTP_HOST = in-v3iljet.com
-WC_SMTP_PORT = 587
-WC_SMTP_USER = USER
-WC_SMTP_PASS = PASSWORD
-WC_SMTP_FROM = admin@wexcommerce.com
-WC_ADMIN_EMAIL = admin@wexcommerce.com
-WC_CDN_PRODUCTS = /var/www/cdn/wexcommerce/products
-WC_CDN_TEMP_PRODUCTS =  /var/www/cdn/wexcommerce/temp/products
-WC_BACKEND_HOST = http://localhost:8002/
-WC_FRONTEND_HOST = http://localhost:8001/
-WC_DEFAULT_LANGUAGE = en
-WC_DEFAULT_CURRENCY = $
+NODE_ENV=development
+WC_PORT=4005
+WC_HTTPS=false
+WC_PRIVATE_KEY=/etc/ssl/wexcommerce.key
+WC_CERTIFICATE=/etc/ssl/wexcommerce.crt
+WC_DB_URI=mongodb://127.0.0.1:27017/wexcommerce?authSource=admin&appName=wexcommerce
+WC_DB_SSL=false
+WC_DB_SSL_KEY=/etc/ssl/wexcommerce.key
+WC_DB_SSL_CERT=/etc/ssl/wexcommerce.crt
+WC_DB_SSL_CA=/etc/ssl/wexcommerce.ca.pem
+WC_DB_DEBUG=false
+WC_COOKIE_SECRET=COOKIE_SECRET
+WC_AUTH_COOKIE_DOMAIN=localhost
+WC_JWT_SECRET=JWT_SECRET
+WC_JWT_EXPIRE_AT=86400
+WC_TOKEN_EXPIRE_AT=86400
+WC_SMTP_HOST=in-v3iljet.com
+WC_SMTP_PORT=587
+WC_SMTP_USER=USER
+WC_SMTP_PASS=PASSWORD
+WC_SMTP_FROM=admin@wexcommerce.com
+WC_CDN_USERS=/var/www/cdn/wexcommerce/users
+WC_CDN_TEMP_USERS=/var/www/cdn/wexcommerce/temp/users
+WC_CDN_CATEGORIES=/var/www/cdn/wexcommerce/categories
+WC_CDN_TEMP_CATEGORIES=/var/www/cdn/wexcommerce/temp/categories
+WC_CDN_PRODUCTS=/var/www/cdn/wexcommerce/products
+WC_CDN_TEMP_PRODUCTS=/var/www/cdn/wexcommerce/temp/products
+WC_BACKEND_HOST=http://localhost:8005/
+WC_FRONTEND_HOST=http://localhost:8006/
+WC_DEFAULT_LANGUAGE=en
+WC_DEFAULT_CURRENCY=$
+WC_DEFAULT_STRIPE_CURRENCY=USD
+WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+WC_STRIPE_SESSION_EXPIRE_AT=82800
+WC_ADMIN_EMAIL=admin@wexcommerce.com
+WC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
 You must configure the following options:
 ```
-WC_DB_PASSWORD
-WC_SMTP_USER
-WC_SMTP_PASS
-WC_SMTP_FROM
-WC_ADMIN_EMAIL
-WC_BACKEND_HOST
-WC_FRONTEND_HOST
+WC_DB_URI=mongodb://127.0.0.1:27017/wexcommerce?authSource=admin&appName=wexcommerce
+WC_SMTP_HOST=in-v3iljet.com
+WC_SMTP_PORT=587
+WC_SMTP_USER=USER
+WC_SMTP_PASS=PASSWORD
+WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+
+WC_CDN_USERS=/var/www/cdn/wexcommerce/users
+WC_CDN_TEMP_USERS=/var/www/cdn/wexcommerce/temp/users
+WC_CDN_CATEGORIES=/var/www/cdn/wexcommerce/categories
+WC_CDN_TEMP_CATEGORIES=/var/www/cdn/wexcommerce/temp/categories
+WC_CDN_PRODUCTS=/var/www/cdn/wexcommerce/products
+WC_CDN_TEMP_PRODUCTS=/var/www/cdn/wexcommerce/temp/products
+```
+
+On Windows, install IIS and update the following settings with these values:
+```
+WC_CDN_USERS=C:\inetpub\wwwroot\cdn\wexcommerce\users
+WC_CDN_TEMP_USERS=C:\inetpub\wwwroot\cdn\wexcommerce\temp\users
+WC_CDN_CATEGORIES=C:\inetpub\wwwroot\cdn\wexcommerce\categories
+WC_CDN_TEMP_CATEGORIES=C:\inetpub\wwwroot\cdn\wexcommerce\temp\categories
+WC_CDN_PRODUCTS=C:\inetpub\wwwroot\cdn\wexcommerce\products
+WC_CDN_TEMP_PRODUCTS=C:\inetpub\wwwroot\cdn\wexcommerce\temp\products
+```
+
+Add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn\wexcommerce`.
+
+If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `BC_DB_URI` otherwise replace `PASSWORD` in `WC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider. 
+
+If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you create the API Key and verify the smtp relay, copy the API key in `BC_SMTP_PASS` in *./api/.env*. Sendgrid's free plan allows to send up to 100 emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
+
+`COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
+
+To enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
+```
+BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+```
+
+Don't expose stripe secret key on a website or embed it in a mobile application. It must be secret and stored securely in the server-side. Use stripe in test mode.
+
+Use only your test API keys for testing. This ensures that you don&#39;t accidentally modify your live customers or charges.
+
+Run the api:
+```
+cd ./api
+npm install
+npm run dev
 ```
 
 3. Add backend/.env file:
 ```
-NEXT_PUBLIC_WC_API_HOST = http://localhost:4004
-NEXT_PUBLIC_WC_PAGE_SIZE = 30
-NEXT_PUBLIC_WC_CDN_PRODUCTS = http://localhost/cdn/wexcommerce/products
-NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS = http://localhost/cdn/wexcommerce/temp/products
-NEXT_PUBLIC_WC_APP_TYPE = backend
+NEXT_PUBLIC_WC_API_HOST=http://localhost:4005
+NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
+NEXT_PUBLIC_WC_CDN_TEMP_USERS=http://localhost/cdn/wexcommerce/temp/users
+NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost/cdn/wexcommerce/categories
+NEXT_PUBLIC_WC_CDN_TEMP_CATEGORIES=http://localhost/cdn/wexcommerce/temp/categories
+NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=http://localhost/cdn/wexcommerce/temp/products
 ```
 
 You must configure the following options:
 ```
-NEXT_PUBLIC_WC_API_HOST
-NEXT_PUBLIC_WC_CDN_PRODUCTS
-NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS
+NEXT_PUBLIC_WC_API_HOST=http://localhost:4005
+NEXT_PUBLIC_WC_PAGE_SIZE=30
+NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
+NEXT_PUBLIC_WC_CDN_TEMP_USERS=http://localhost/cdn/wexcommerce/temp/users
+NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost/cdn/wexcommerce/categories
+NEXT_PUBLIC_WC_CDN_TEMP_CATEGORIES=http://localhost/cdn/wexcommerce/temp/categories
+NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=http://localhost/cdn/wexcommerce/temp/products
 ```
 
+Run the backend:
+```
+cd ./backend
+npm install
+npm run dev
+```
 
 4. Add frontend/.env file:
 ```
-NEXT_PUBLIC_WC_API_HOST = http://localhost:4004
-NEXT_PUBLIC_WC_PAGE_SIZE = 30
-NEXT_PUBLIC_WC_CDN_PRODUCTS = http://localhost/cdn/wexcommerce/products
-NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS = http://localhost/cdn/wexcommerce/temp/products
-NEXT_PUBLIC_WC_APP_TYPE = frontend
+NEXT_PUBLIC_WC_API_HOST=http://localhost:4005
+NEXT_PUBLIC_WC_PAGE_SIZE=30
+NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
+NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost/cdn/wexcommerce/categories
+NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_FB_APP_ID=XXXXXXXXXX
+NEXT_PUBLIC_WC_APPLE_ID=XXXXXXXXXX
+NEXT_PUBLIC_WC_GG_APP_ID=XXXXXXXXXX
+NEXT_PUBLIC_WC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ENABLED=false
+NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 ```
 
 You must configure the following options:
 ```
-NEXT_PUBLIC_WC_API_HOST
-NEXT_PUBLIC_WC_CDN_PRODUCTS
-NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS
+NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
+NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost/cdn/wexcommerce/categories
+NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+```
+
+To use social login, set these options:
+```
+NEXT_PUBLIC_WC_FB_APP_ID=XXXXXXXXXX
+NEXT_PUBLIC_WC_APPLE_ID=XXXXXXXXXX
+NEXT_PUBLIC_WC_GG_APP_ID=XXXXXXXXXX
+```
+
+To enable stripe payment gateway, set stripe publishable key in `NEXT_PUBLIC_WC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
+
+Run the frontend:
+```
+cd ./frontend
+npm install
+npm run dev
 ```
 
 5. Configure http://localhost/cdn
@@ -134,6 +213,6 @@ server {
 }
 ```
 
-6. Create an admin user from http://localhost:8002/sign-up
+6. Create an admin user from http://localhost:8005/sign-up
 
 You can change language and currency from settings page in the backend.

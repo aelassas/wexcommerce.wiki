@@ -170,3 +170,206 @@ docker compose up --build --force-recreate --no-deps api backend frontend
 
 ## Demo database
 To restore the demo database, follow these [instructions](https://github.com/aelassas/wexcommerce/wiki/Demo-Database#docker).
+
+## SSL
+This section will walk you through how to enable SSL in the API, the backend and the frontend.
+
+Copy your private key `wexcommerce.key` and your certificate `wexcommerce.crt` in `./`.
+
+`wexcommerce.key` will be loaded as `/etc/ssl/wexcommerce.key` and `wexcommerce.crt` will be loaded as `/etc/ssl/wexcommerce.crt` in `./docker-compose.yml`.
+
+### API
+For the API, update `./api/.env.docker` as follows to enable SSL:
+```
+WC_HTTPS=true
+WC_PRIVATE_KEY=/etc/ssl/wexcommerce.key
+WC_CERTIFICATE=/etc/ssl/wexcommerce.crt
+WC_BACKEND_HOST=https://domain.com:8001/
+WC_FRONTEND_HOST=https://domain.com/
+```
+
+### Backend
+For the backend, update the following options in `./backend/.env.docker`:
+```
+NEXT_PUBLIC_WC_CLIENT_API_HOST=https://domain.com:4005
+NEXT_PUBLIC_WC_PAGE_SIZE=30
+NEXT_PUBLIC_WC_CDN_USERS=https://domain.com/cdn/wexcommerce/users
+NEXT_PUBLIC_WC_CDN_CATEGORIES=https://domain.com/cdn/wexcommerce/categories
+NEXT_PUBLIC_WC_CDN_TEMP_CATEGORIES=https://domain.com/cdn/wexcommerce/temp/categories
+NEXT_PUBLIC_WC_CDN_PRODUCTS=https://domain.com/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=https://domain.com/cdn/wexcommerce/temp/products
+```
+
+Then, update `./backend/nginx/nginx.conf` as follows to enable SSL:
+```
+server
+{
+    listen 8001 ssl;
+
+    ssl_certificate_key /etc/ssl/wexcommerce.key;
+    ssl_certificate /etc/ssl/wexcommerce.crt;
+
+    error_page 497 301 =307 https://$host:$server_port$request_uri;
+
+	location /
+	{
+		proxy_pass http://backend:8005;
+
+		proxy_http_version 1.1;
+		proxy_read_timeout 900;
+
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection 'upgrade';
+		proxy_set_header Host $host;
+		proxy_set_header X-Forwarded-Host $host;
+		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+		proxy_set_header X-Real-IP $remote_addr;
+
+		proxy_cache_bypass $http_upgrade;
+	}
+}
+
+```
+
+### Frontend
+For the frontend, update the following options in `./frontend/.env.docker`:
+```
+NEXT_PUBLIC_WC_CLIENT_API_HOST=https://domain.com:4005
+NEXT_PUBLIC_WC_PAGE_SIZE=30
+NEXT_PUBLIC_WC_CDN_USERS=https://domain.com/cdn/wexcommerce/users
+NEXT_PUBLIC_WC_CDN_CATEGORIES=https://domain.com/cdn/wexcommerce/categories
+NEXT_PUBLIC_WC_CDN_PRODUCTS=https://domain.com/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_FB_APP_ID=XXXXXXXXXX
+NEXT_PUBLIC_WC_APPLE_ID=XXXXXXXXXX
+NEXT_PUBLIC_WC_GG_APP_ID=XXXXXXXXXX
+NEXT_PUBLIC_WC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ENABLED=false
+NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+
+```
+
+Then, update `./frontend/nginx.conf` as follows to enable SSL:
+```
+server {
+    listen 80;
+    return 301 https://$host$request_uri;
+}
+server
+{
+    listen 443 ssl;
+
+    ssl_certificate_key /etc/ssl/wexcommerce.key;
+    ssl_certificate /etc/ssl/wexcommerce.crt;
+
+	location /
+	{
+		proxy_pass http://frontend:8006;
+
+		proxy_http_version 1.1;
+		proxy_read_timeout 900;
+
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection 'upgrade';
+		proxy_set_header Host $host;
+		proxy_set_header X-Forwarded-Host $host;
+		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+		proxy_set_header X-Real-IP $remote_addr;
+
+		proxy_cache_bypass $http_upgrade;
+	}
+
+	location /cdn
+	{
+		alias /var/www/cdn;
+	}
+}
+```
+
+### docker-compose.yml
+Update `./docker-compose.yml` to load your private key `wexcommerce.key` and your certificate `wexcommerce.crt`, and add the port 443 to the frontend as follows:
+```yaml
+version: "3.8"
+services:
+  api:
+    build: 
+      context: .
+      dockerfile: ./api/Dockerfile
+    restart: always
+    ports:
+      - 4005:4005
+    depends_on:
+      - mongo
+    volumes:
+      - cdn:/var/www/cdn/wexcommerce
+      - ./wexcommerce.key:/etc/ssl/wexcommerce.key
+      - ./wexcommerce.crt:/etc/ssl/wexcommerce.crt
+
+  mongo:
+    image: mongo:latest
+    command: mongod --quiet --logpath /dev/null
+    restart: always
+    environment:
+      # Provide your credentials here
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: PASSWORD
+    ports:
+      - 27017:27017
+
+  backend:
+    build: 
+      context: .
+      dockerfile: ./backend/Dockerfile
+    depends_on:
+      - api
+    ports:
+      - 8005:8005
+    restart: always
+
+  nginx-backend:
+    build: 
+      context: .
+      dockerfile: ./backend/nginx/Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - 8001:8001
+    restart: always
+    volumes:
+      - ./wexcommerce.key:/etc/ssl/wexcommerce.key
+      - ./wexcommerce.crt:/etc/ssl/wexcommerce.crt
+
+  frontend:
+    build: 
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    depends_on:
+      - api
+    ports:
+      - 8006:8006
+    volumes:
+      - cdn:/var/www/cdn/wexcommerce
+    restart: always
+
+  nginx-frontend:
+    build: 
+      context: .
+      dockerfile: ./frontend/nginx/Dockerfile
+    depends_on:
+      - frontend
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - cdn:/var/www/cdn/wexcommerce
+      - ./wexcommerce.key:/etc/ssl/wexcommerce.key
+      - ./wexcommerce.crt:/etc/ssl/wexcommerce.crt
+    restart: always
+
+volumes:
+  cdn:
+```
+
+Rebuild and run Docker images:
+```bash
+docker compose up --build --force-recreate --no-deps api nginx-backend nginx-frontend
+```

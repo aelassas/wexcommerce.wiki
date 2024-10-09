@@ -129,7 +129,8 @@ npm run dev
 
 3. Add backend/.env file and set the following options:
 ```
-NEXT_PUBLIC_WC_API_HOST=http://localhost:4005
+NEXT_PUBLIC_WC_SERVER_API_HOST=http://localhost:4005
+NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
 NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
 NEXT_PUBLIC_WC_CDN_TEMP_USERS=http://localhost/cdn/wexcommerce/temp/users
@@ -148,7 +149,8 @@ npm run dev
 
 4. Add frontend/.env file:
 ```
-NEXT_PUBLIC_WC_API_HOST=http://localhost:4005
+NEXT_PUBLIC_WC_SERVER_API_HOST=http://localhost:4005
+NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
 NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
 NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost/cdn/wexcommerce/categories

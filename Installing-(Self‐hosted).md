@@ -176,7 +176,8 @@ Replace `localhost` with an IP or FQDN. That is if you access the backend from h
 
 6. Add /opt/wexcommerce/backend/.env file and set the following options:
 ```
-NEXT_PUBLIC_WC_API_HOST=http://localhost:4005
+NEXT_PUBLIC_WC_SERVER_API_HOST=http://localhost:4005
+NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
 NEXT_PUBLIC_WC_CDN_TEMP_USERS=http://localhost/cdn/wexcommerce/temp/users
 NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost/cdn/wexcommerce/categories
@@ -187,10 +188,10 @@ NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=http://localhost/cdn/wexcommerce/temp/products
 
 Replace `localhost` with an IP, hostname or FQDN.
 
-
 7. Add /opt/wexcommerce/frontend/.env file and set the sollowing options:
 ```
-NEXT_PUBLIC_WC_API_HOST=http://localhost:4005
+NEXT_PUBLIC_WC_SERVER_API_HOST=http://localhost:4005
+NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
 NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
 NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost/cdn/wexcommerce/categories

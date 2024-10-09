@@ -1,6 +1,8 @@
 1. [Overview](https://github.com/aelassas/wexcommerce/wiki/Overview)
 2. [Installing (Self-hosted)](https://github.com/aelassas/wexcommerce/wiki/Installing-(Self%E2%80%90hosted))
 2. [Installing (Docker)](https://github.com/aelassas/wexcommerce/wiki/Installing-(Docker))
+   1. [Docker Image](https://github.com/aelassas/wexcommerce/wiki/Installing-(Docker)#docker-image)
+   2. [SSL](https://github.com/aelassas/wexcommerce/wiki/Installing-(Docker)#ssl)
 3. [Setup Stripe](https://github.com/aelassas/wexcommerce/wiki/Setup-Stripe)
 4. [Run from Source](https://github.com/aelassas/wexcommerce/wiki/Run-from-Source)
 5. [Demo Database](https://github.com/aelassas/wexcommerce/wiki/Demo-Database)

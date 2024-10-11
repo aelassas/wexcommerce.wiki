@@ -163,9 +163,15 @@ NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 docker compose up
 ```
 
-If you want to rebuild the images, run the following command:
+If you want to rebuild and run the images, run the following command:
 ```bash
 docker compose up --build --force-recreate --no-deps api backend frontend
+```
+
+If you want to rebuild and run the images without cache, run the following command:
+```bash
+docker compose build --no-cache api backend frontend nginx-backend nginx-frontend
+docker compose up --force-recreate --no-deps api backend frontend nginx-backend nginx-frontend
 ```
 
 ## Demo database

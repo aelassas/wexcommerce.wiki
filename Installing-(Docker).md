@@ -170,8 +170,8 @@ docker compose up --build --force-recreate --no-deps api backend frontend
 
 If you want to rebuild and run the images without cache, run the following command:
 ```bash
-docker compose build --no-cache api backend frontend nginx-backend nginx-frontend
-docker compose up --force-recreate --no-deps api backend frontend nginx-backend nginx-frontend
+docker compose build --no-cache api backend frontend
+docker compose up --force-recreate --no-deps api backend frontend
 ```
 
 ## Demo database

@@ -4,7 +4,7 @@ wexCommerce can run in a Docker container on Linux and Docker Desktop for Window
 
 This section describes how to build wexCommerce Docker image and run it in a Docker container.
 
-1. Make sure that the ports 80, 443, 8001, 4005 and 27017 are not used by any application on the host machine.
+1. Make sure that the ports 80, 443, 8001, 4005 and 27017 are not used by any other application on the host machine.
 2. Clone wexCommerce repo:
 ```bash
 git clone https://github.com/aelassas/wexcommerce.git

@@ -206,10 +206,14 @@ NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 
 8. Add your domain name to `backend/next.config.mjs`:
 ```js
+/** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
+  poweredByHeader: false,
   images: {
-    unoptimized: true,
+    //
+    // Add your backend domain here
+    //
     remotePatterns: [
       {
         protocol: 'http',
@@ -222,10 +226,20 @@ const nextConfig = {
         pathname: '**',
       },
     ],
+    unoptimized: true,
   },
+  //
+  // Nginx will do gzip compression. We disable
+  // compression here so we can prevent buffering
+  // streaming responses
+  //
+  compress: false,
+  //
+  // Add your backend domain here
+  //
   experimental: {
     serverActions: {
-      allowedOrigins: ['localhost', 'wexcommerce.com:8001'],
+      allowedOrigins: ['localhost:8001', 'wexcommerce.com:8001'],
     },
   },
 }
@@ -237,10 +251,14 @@ Replace `wexcommerce.com` with your domain.
 
 9. Add your domain name to `frontend/next.config.mjs`:
 ```js
+/** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
+  poweredByHeader: false,
   images: {
-    unoptimized: true,
+    //
+    // Add your frontend domain here
+    //
     remotePatterns: [
       {
         protocol: 'http',
@@ -253,10 +271,20 @@ const nextConfig = {
         pathname: '**',
       },
     ],
+    unoptimized: true,
   },
+  //
+  // Nginx will do gzip compression. We disable
+  // compression here so we can prevent buffering
+  // streaming responses
+  //
+  compress: false,
+  //
+  // Add your frontend domain here
+  //
   experimental: {
     serverActions: {
-      allowedOrigins: ['localhost', 'wexcommerce.com'],
+      allowedOrigins: ['localhost', 'wexcommerce.com:8002'],
     },
   },
 }

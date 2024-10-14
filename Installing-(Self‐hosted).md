@@ -284,7 +284,7 @@ const nextConfig = {
   //
   experimental: {
     serverActions: {
-      allowedOrigins: ['localhost', 'wexcommerce.com:8002'],
+      allowedOrigins: ['localhost', 'wexcommerce.com'],
     },
   },
 }

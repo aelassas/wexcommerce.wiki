@@ -143,7 +143,7 @@ NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=http://localhost/cdn/wexcommerce/temp/products
 Run the backend:
 ```
 cd ./backend
-npm install
+npm install --force
 npm run dev
 ```
 
@@ -183,7 +183,7 @@ To enable stripe payment gateway, set stripe publishable key in `NEXT_PUBLIC_WC_
 Run the frontend:
 ```
 cd ./frontend
-npm install
+npm install --force
 npm run dev
 ```
 

@@ -1,3 +1,5 @@
+Below are the instructions to run unit tests and build coverage report.
+
 ## Unit Tests
 
 * Follow the steps regarding the API in [Run from Source](https://github.com/aelassas/wexcommerce/wiki/Run-from-Source) documentation

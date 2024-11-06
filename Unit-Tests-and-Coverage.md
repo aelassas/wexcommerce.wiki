@@ -15,3 +15,5 @@ Once you run unit tests, a coverage report is automatically built in:
 ```
 ./api/coverage
 ```
+
+You can also view the coverage report on [codecov](https://codecov.io/gh/aelassas/wexcommerce).

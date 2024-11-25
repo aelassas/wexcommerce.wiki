@@ -4,7 +4,7 @@ wexCommerce is a versatile, open-source platform tailored for ecommerce business
 
 ## 1. Comprehensive Functionality
 
-- **Single vendor Support**: Suitable for single vendor marketplace. The supplier can manage products, orders, and pricing independently.
+- **Single vendor Support**: Suitable for single vendor marketplace. The supplier can manage products, categories, orders, and pricing independently.
 - **Customer Features**: A user-friendly interface for customers to search, buy, and manage orders seamlessly.
 - **Payment Integration**: Secure payment options via Stripe, supporting multiple methods like credit cards, PayPal, and Google Pay.
 

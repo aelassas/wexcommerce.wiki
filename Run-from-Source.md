@@ -11,7 +11,7 @@ mongosh
 Create admin user:
 ```
 db = db.getSiblingDB('admin')
-db.createUser({ user: "admin" , pwd: "PASSWORD", roles: ["userAdminAnyDatabase", "dbAdminAnyDatabase", "readWriteAnyDatabase"]})
+db.createUser({ user: "admin", pwd: "PASSWORD", roles:["root"]})
 ```
 
 Replace `PASSWORD` with a strong password.

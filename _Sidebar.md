@@ -4,6 +4,7 @@
 2. [Installing (Docker)](https://github.com/aelassas/wexcommerce/wiki/Installing-(Docker))
    1. [Docker Image](https://github.com/aelassas/wexcommerce/wiki/Installing-(Docker)#docker-image)
    2. [SSL](https://github.com/aelassas/wexcommerce/wiki/Installing-(Docker)#ssl)
+3. [Supported Payment Gateways](https://github.com/aelassas/wexcommerce/wiki/Supported-Payment-Gateways)
 3. [Setup Stripe](https://github.com/aelassas/wexcommerce/wiki/Setup-Stripe)
 4. [Run from Source](https://github.com/aelassas/wexcommerce/wiki/Run-from-Source)
 5. [Demo Database](https://github.com/aelassas/wexcommerce/wiki/Demo-Database)

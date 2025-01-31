@@ -1,0 +1,39 @@
+wexCommerce supports Stripe and PayPal payment gateways. You can choose either to use Stripe or PayPal for payments.
+
+## Supported countries
+* [List of countries supported by Stripe](https://stripe.com/global)
+* [List of countries supported by PayPal](https://www.paypal.com/us/webapps/mpp/country-worldwide)
+
+If your country is not supported by Stripe, you can check if it is supported by Paypal. And if so, you can use PayPal payment gateway instead of Stripe.
+
+## Stripe Configuration
+### API
+To use stripe, you need to set the following settings in api/.env:
+```
+WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+```
+You can find Stripe secret key in [Stripe Developer Dashboard](https://dashboard.stripe.com/login).
+
+### Frontend
+To use stripe, you need to set the following settings in frontend/.env:
+```
+NEXT_PUBLIC_WC_PAYMENT_GATEWAY=Stripe # Stripe or PayPal
+NEXT_PUBLIC_WC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+```
+You can find Stripe publishable key in [Stripe Developer Dashboard](https://dashboard.stripe.com/login).
+
+## Paypal Configuration
+### API
+To use stripe, you need to set the following settings in api/.env:
+```
+WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+```
+You can find PayPal keys in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
+
+### Frontend
+To use stripe, you need to set the following settings in frontend/.env:
+```
+NEXT_PUBLIC_WC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
+NEXT_PUBLIC_WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+```

@@ -120,6 +120,8 @@ WC_DEFAULT_CURRENCY=$
 WC_DEFAULT_STRIPE_CURRENCY=USD
 WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 WC_STRIPE_SESSION_EXPIRE_AT=82800
+WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 WC_ADMIN_EMAIL=admin@wexcommerce.com
 WC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
@@ -132,6 +134,13 @@ WC_SMTP_USER=USER
 WC_SMTP_PASS=PASSWORD
 WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
+
+If you want to use PayPal payment gateway instead of Stripe, you need to set:
+```
+WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+```
+
 5. Create `./backend/.env.docker`:
 ```
 NEXT_PUBLIC_WC_SERVER_API_HOST=http://api:4005
@@ -154,7 +163,9 @@ NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost/cdn/wexcommerce/products
 NEXT_PUBLIC_WC_FB_APP_ID=XXXXXXXXXX
 NEXT_PUBLIC_WC_APPLE_ID=XXXXXXXXXX
 NEXT_PUBLIC_WC_GG_APP_ID=XXXXXXXXXX
+NEXT_PUBLIC_WC_PAYMENT_GATEWAY=Stripe # Stripe or PayPal
 NEXT_PUBLIC_WC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+NEXT_PUBLIC_WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ENABLED=false
 NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 NEXT_PUBLIC_WC_RECAPTCHA_ENABLED=false
@@ -162,6 +173,13 @@ NEXT_PUBLIC_WC_RECAPTCHA_SITE_KEY=XXXXXXXXXX
 ```
 
 For Google Auth, you need to create OAuth 2.0 client ID and add your domains [here](https://console.cloud.google.com/apis/credentials) and set `NEXT_PUBLIC_WC_GG_APP_ID`. Do the samething for `NEXT_PUBLIC_WC_APPLE_ID` [here](https://developer.apple.com/account/resources/) and `NEXT_PUBLIC_WC_FB_APP_ID` [here](https://developers.facebook.com/apps/).
+
+If you want to use PayPal payment gateway instead of Stripe, you need to set this:
+```
+NEXT_PUBLIC_WC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
+NEXT_PUBLIC_WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+```
+You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
 7. Run the compose:
 ```bash

@@ -72,6 +72,8 @@ WC_DEFAULT_CURRENCY=$
 WC_DEFAULT_STRIPE_CURRENCY=USD
 WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 WC_STRIPE_SESSION_EXPIRE_AT=82800
+WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 WC_ADMIN_EMAIL=admin@wexcommerce.com
 WC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
@@ -118,7 +120,13 @@ WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 
 Don't expose stripe secret key on a website or embed it in a mobile application. It must be secret and stored securely in the server-side. Use stripe in test mode.
 
-Use only your test API keys for testing. This ensures that you don&#39;t accidentally modify your live customers or charges.
+Use only your test API keys for testing. This ensures that you don't accidentally modify your live customers or charges.
+
+If you want to use PayPal payment gateway instead of Stripe, you need to set:
+```
+WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+```
 
 Run the api:
 ```
@@ -158,7 +166,9 @@ NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost/cdn/wexcommerce/products
 NEXT_PUBLIC_WC_FB_APP_ID=XXXXXXXXXX
 NEXT_PUBLIC_WC_APPLE_ID=XXXXXXXXXX
 NEXT_PUBLIC_WC_GG_APP_ID=XXXXXXXXXX
+NEXT_PUBLIC_WC_PAYMENT_GATEWAY=Stripe # Stripe or PayPal
 NEXT_PUBLIC_WC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+NEXT_PUBLIC_WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ENABLED=false
 NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 NEXT_PUBLIC_WC_RECAPTCHA_ENABLED=false
@@ -181,6 +191,13 @@ NEXT_PUBLIC_WC_GG_APP_ID=XXXXXXXXXX
 ```
 
 To enable stripe payment gateway, set stripe publishable key in `NEXT_PUBLIC_WC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
+
+If you want to use PayPal payment gateway instead of Stripe, you need to set this:
+```
+NEXT_PUBLIC_WC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
+NEXT_PUBLIC_WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+```
+You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
 Run the frontend:
 ```

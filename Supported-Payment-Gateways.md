@@ -24,15 +24,20 @@ You can find Stripe publishable key in [Stripe Developer Dashboard](https://dash
 
 ## Paypal Configuration
 ### API
-To use stripe, you need to set the following settings in api/.env:
+To use PayPal, you need to set the following settings in api/.env:
 ```
 WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 ```
 You can find PayPal keys in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
+For production, once your PayPal app is [verified](https://developer.paypal.com/api/rest/production/) you need to set:
+```
+WC_PAYPAL_SANDBOX=false
+```
+
 ### Frontend
-To use stripe, you need to set the following settings in frontend/.env:
+To use PayPal, you need to set the following settings in frontend/.env:
 ```
 NEXT_PUBLIC_WC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
 NEXT_PUBLIC_WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID

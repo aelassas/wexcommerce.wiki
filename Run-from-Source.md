@@ -130,6 +130,16 @@ WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 ```
 
+If you want to test PayPal in sandbox mode, leave:
+```
+WC_PAYPAL_SANDBOX=true
+```
+
+If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
+```
+WC_PAYPAL_SANDBOX=false
+```
+
 Run the api:
 ```
 cd ./api

@@ -76,6 +76,7 @@ WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 WC_ADMIN_EMAIL=admin@wexcommerce.com
 WC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+WC_WEBSITE_NAME=wexCommerce
 ```
 
 You must configure the following options:
@@ -93,6 +94,7 @@ WC_CDN_CATEGORIES=/var/www/cdn/wexcommerce/categories
 WC_CDN_TEMP_CATEGORIES=/var/www/cdn/wexcommerce/temp/categories
 WC_CDN_PRODUCTS=/var/www/cdn/wexcommerce/products
 WC_CDN_TEMP_PRODUCTS=/var/www/cdn/wexcommerce/temp/products
+WC_WEBSITE_NAME=wexCommerce
 ```
 
 On Windows, install IIS and update the following settings with these values:
@@ -173,6 +175,8 @@ NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ENABLED=false
 NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 NEXT_PUBLIC_WC_RECAPTCHA_ENABLED=false
 NEXT_PUBLIC_WC_RECAPTCHA_SITE_KEY=XXXXXXXXXX
+NEXT_PUBLIC_WC_WEBSITE_NAME=wexCommerce
+NEXT_PUBLIC_WC_CONTACT_EMAIL=info@wexcommerce.io
 ```
 
 You must configure the following options:

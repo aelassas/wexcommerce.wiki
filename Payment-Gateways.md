@@ -36,6 +36,20 @@ For production, once your PayPal app is [verified](https://developer.paypal.com/
 WC_PAYPAL_SANDBOX=false
 ```
 
+At the beginning, toggle sandbox mode in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard) and test that everything is working in sandbox mode.
+
+When you want to go live, you need to register your application with PayPal.
+
+**Important:** Before you register your PayPal application, make sure the status of the PayPal account used to submit the application is verified.
+
+To submit your website, log into the [PayPal Developer website](https://developer.paypal.com/) by using the credentials of the PayPal account registered to the application owner.
+
+**Note:** The PayPal account associated with the application must be a verified Premier or verified Business account.
+
+Click My Apps & Credentials and toggle to the Live tab.
+
+That's it. Your app will be reviewed and registerd by PayPal. You can find more details about the review process [here](https://developer.paypal.com/api/rest/production/#link-aboutthereviewprocess).
+
 ### Frontend
 To use PayPal, you need to set the following settings in frontend/.env:
 ```

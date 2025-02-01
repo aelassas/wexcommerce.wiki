@@ -115,6 +115,7 @@ WC_DEFAULT_CURRENCY=$
 WC_DEFAULT_STRIPE_CURRENCY=USD
 WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 WC_STRIPE_SESSION_EXPIRE_AT=82800
+WC_PAYPAL_SANDBOX=true
 WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 WC_ADMIN_EMAIL=admin@wexcommerce.com
@@ -175,6 +176,16 @@ If you want to use PayPal payment gateway instead of Stripe, you need to set:
 ```
 WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+```
+
+If you want to test PayPal in sandbox mode, leave:
+```
+WC_PAYPAL_SANDBOX=true
+```
+
+If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
+```
+WC_PAYPAL_SANDBOX=false
 ```
 
 If you want to enable HTTPS, you have to set the following options:

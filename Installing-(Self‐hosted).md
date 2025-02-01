@@ -1,5 +1,7 @@
 wexCommerce is cross-platform and can run and be installed on Windows, Linux and macOS.
 
+Before we begin, make sure you have at least 1GB of SWAP memory on your server. You can add it with this [script](https://github.com/aelassas/bookcars/blob/main/__scripts/swap.sh). If you add SWAP memory, you can use your own MongoDB server by installing [MongoDB Community Edition](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/).
+
 Below are the installation instructions on Linux.
 
 ## Prerequisites

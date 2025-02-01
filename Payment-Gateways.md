@@ -48,7 +48,7 @@ To submit your website, log into the [PayPal Developer website](https://develope
 
 Click My Apps & Credentials and toggle to the Live tab.
 
-That's it. Your app will be reviewed and registerd by PayPal. You can find more details about the review process [here](https://developer.paypal.com/api/rest/production/#link-aboutthereviewprocess).
+That's it. Your app will be reviewed and registered by PayPal. You can find more details about the review process [here](https://developer.paypal.com/api/rest/production/#link-aboutthereviewprocess).
 
 ### Frontend
 To use PayPal, you need to set the following settings in frontend/.env:

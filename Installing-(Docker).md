@@ -124,6 +124,7 @@ WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 WC_ADMIN_EMAIL=admin@wexcommerce.com
 WC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+WC_WEBSITE_NAME=wexCommerce
 ```
 Set the following settings:
 ```
@@ -133,6 +134,7 @@ WC_SMTP_PORT=587
 WC_SMTP_USER=USER
 WC_SMTP_PASS=PASSWORD
 WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+WC_WEBSITE_NAME=wexCommerce
 ```
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set:
@@ -170,6 +172,8 @@ NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ENABLED=false
 NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 NEXT_PUBLIC_WC_RECAPTCHA_ENABLED=false
 NEXT_PUBLIC_WC_RECAPTCHA_SITE_KEY=XXXXXXXXXX
+NEXT_PUBLIC_WC_WEBSITE_NAME=wexCommerce
+NEXT_PUBLIC_WC_CONTACT_EMAIL=info@wexcommerce.io
 ```
 
 For Google Auth, you need to create OAuth 2.0 client ID and add your domains [here](https://console.cloud.google.com/apis/credentials) and set `NEXT_PUBLIC_WC_GG_APP_ID`. Do the samething for `NEXT_PUBLIC_WC_APPLE_ID` [here](https://developer.apple.com/account/resources/) and `NEXT_PUBLIC_WC_FB_APP_ID` [here](https://developers.facebook.com/apps/).

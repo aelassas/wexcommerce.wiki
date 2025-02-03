@@ -14,3 +14,4 @@
 7. [Add New Language](https://github.com/aelassas/wexcommerce/wiki/Add-New-Language)
 8. [Unit Tests and Coverage](https://github.com/aelassas/wexcommerce/wiki/Unit-Tests-and-Coverage)
 9. [Logs](https://github.com/aelassas/wexcommerce/wiki/Logs)
+10. [FAQ](https://github.com/aelassas/wexcommerce/wiki/FAQ)

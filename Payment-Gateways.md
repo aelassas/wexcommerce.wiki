@@ -15,7 +15,7 @@ WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 You can find Stripe secret key in [Stripe Developer Dashboard](https://dashboard.stripe.com/login).
 
 ### Frontend
-To use stripe, you need to set the following settings in frontend/.env:
+To use Stripe, you need to set the following settings in frontend/.env:
 ```
 NEXT_PUBLIC_WC_PAYMENT_GATEWAY=Stripe # Stripe or PayPal
 NEXT_PUBLIC_WC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY

@@ -121,6 +121,8 @@ WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 WC_ADMIN_EMAIL=admin@wexcommerce.com
 WC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 WC_WEBSITE_NAME=wexCommerce
+WC_IPINFO_API_KEY=IPINFO_API_KEY # required for more than 1000 requests/day
+WC_IPINFO_DEFAULT_COUNTRY=US # ISO 3166-1 alpha-2 (two-letter country code)
 ```
 
 You must configure the following options:

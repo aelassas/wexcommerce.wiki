@@ -132,11 +132,14 @@ WC_SMTP_HOST=in-v3iljet.com
 WC_SMTP_PORT=587
 WC_SMTP_USER=USER
 WC_SMTP_PASS=PASSWORD
+WC_SMTP_FROM=admin@wexcommerce.com
 WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 WC_BACKEND_HOST=http://localhost:8001/
 WC_FRONTEND_HOST=http://localhost/
 WC_WEBSITE_NAME=wexCommerce
 ```
+
+For SMTP, You can use [brevo](https://www.brevo.com/products/transactional-email/) or any other transactional email provider.
 
 If you want to enable SSL, You must configure the following options:
 ```

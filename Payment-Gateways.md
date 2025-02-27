@@ -20,7 +20,12 @@ To use Stripe, you need to set the following settings in frontend/.env:
 NEXT_PUBLIC_WC_PAYMENT_GATEWAY=Stripe # Stripe or PayPal
 NEXT_PUBLIC_WC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
+
 You can find Stripe publishable key in [Stripe Developer Dashboard](https://dashboard.stripe.com/login).
+
+You can test Stripe payments with the following card number: **4242 4242 4242 4242**
+
+For expiration date, set any date in the future. For CCV, set any three digits number.
 
 ## Paypal Configuration
 ### API
@@ -57,3 +62,14 @@ To use PayPal, you need to set the following settings in frontend/.env:
 NEXT_PUBLIC_WC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
 NEXT_PUBLIC_WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 ```
+
+You can test PayPal payments with the following card number: **4005 5192 0000 0004**
+
+For expiration date, set any date in the future. For CCV, set any three digits number.
+
+If you want to debug PayPal integration in case of issues, you can set:
+```
+NEXT_PUBLIC_WC_PAYPAL_DEBUG=true
+```
+
+And check the browser console logs.

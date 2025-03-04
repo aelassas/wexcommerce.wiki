@@ -9,3 +9,38 @@ There are no locked or restricted features. If you deploy wexCommerce on your se
 ## Is there a link to make donations?
 
 Yes, of course. You can donate through [GitHub Sponsorship](https://github.com/sponsors/aelassas) (one-time or monthly), [PayPal](https://www.paypal.me/aelassaspp), or [Buy Me a Coffee](https://buymeacoffee.com/aelassas). Even a simple star on the [GitHub repository](https://github.com/aelassas/wexcommerce) helps spread the word and is greatly appreciated.
+
+## How do I set up brevo as email provider?
+
+First sign up on brevo: https://www.brevo.com/products/transactional-email/
+
+Second, enter your information, check "I don't have a website" if you don't have one.
+
+Third, enter your address.
+
+Fourth, enter info about your organization and check "I don’t want to receive product updates, marketing tips, or promotional content from Brevo. "
+
+Fifth, enter and validate your phone number.
+
+Finally, you will enter the brevo dashboard.
+
+Click on your organization name on the top right corner, then SMTP & API.
+
+Copy your STMP login email (ex: 8627f6003@smtp-brevo.com), and your master password.
+
+Paste your smtp login and master password in api/.env:
+
+```
+BC_SMTP_HOST=smtp-relay.brevo.com
+BC_SMTP_PORT=587
+BC_SMTP_USER=your-smtp-login@smtp-brevo.com
+BC_SMTP_PASS=YOUR_MASTER_PASSWORD
+BC_SMTP_FROM=your-email-used-in-sign-up@gmail.com
+
+```
+
+Once you finished with .env, restart wexcommerce.service:
+
+```
+sudo systemctl restart wexcommerce.service
+```

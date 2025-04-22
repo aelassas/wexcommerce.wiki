@@ -13,8 +13,34 @@ git clone https://github.com/aelassas/wexcommerce.git
 ```yaml
 version: "3.8"
 services:
-  api:
-    build: 
+  mongo:
+    image: mongo:latest
+    command: mongod --quiet --logpath /dev/null
+    restart: always
+    environment:
+      # Provide your credentials here
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+    ports:
+      - 27018:27017
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+
+  mongo-express:
+    image: mongo-express:latest
+    restart: always
+    ports:
+      - 8084:8081
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://admin:admin@mongo:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin
+    depends_on:
+      - mongo
+
+  wc-api:
+    build:
       context: .
       dockerfile: ./api/Dockerfile
     restart: always
@@ -24,65 +50,58 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/wexcommerce
+      - api_logs:/wexcommerce/api/logs
 
-  mongo:
-    image: mongo:latest
-    command: mongod --quiet --logpath /dev/null
-    restart: always
-    environment:
-      # Provide your credentials here
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: PASSWORD
-    ports:
-      - 27017:27017
-
-  backend:
-    build: 
+  wc-backend:
+    build:
       context: .
       dockerfile: ./backend/Dockerfile
     depends_on:
-      - api
+      - wc-api
     ports:
       - 8005:8005
     restart: always
 
-  nginx-backend:
-    build: 
+  wc-nginx-backend:
+    build:
       context: .
       dockerfile: ./backend/nginx/Dockerfile
     depends_on:
-      - backend
+      - wc-backend
     ports:
       - 8001:8001
     restart: always
 
-  frontend:
-    build: 
+  wc-frontend:
+    build:
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
-      - api
+      - wc-api
     ports:
       - 8006:8006
     volumes:
       - cdn:/var/www/cdn/wexcommerce
     restart: always
 
-  nginx-frontend:
-    build: 
+  wc-nginx-frontend:
+    build:
       context: .
       dockerfile: ./frontend/nginx/Dockerfile
     depends_on:
-      - frontend
+      - wc-frontend
     ports:
-      - 80:80
-      - 443:443
+      - 8080:80
+      - 4443:443
     volumes:
       - cdn:/var/www/cdn/wexcommerce
     restart: always
 
 volumes:
   cdn:
+  mongodb_data:
+  mongodb_config:
+  api_logs:
 ```
 4. Create `./api/.env.docker`:
 ```
@@ -336,8 +355,34 @@ Update `./docker-compose.yml` to load your private key `wexcommerce.key` and you
 ```yaml
 version: "3.8"
 services:
-  api:
-    build: 
+  mongo:
+    image: mongo:latest
+    command: mongod --quiet --logpath /dev/null
+    restart: always
+    environment:
+      # Provide your credentials here
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+    ports:
+      - 27018:27017
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+
+  mongo-express:
+    image: mongo-express:latest
+    restart: always
+    ports:
+      - 8084:8081
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://admin:admin@mongo:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin
+    depends_on:
+      - mongo
+
+  wc-api:
+    build:
       context: .
       dockerfile: ./api/Dockerfile
     restart: always
@@ -347,36 +392,26 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/wexcommerce
+      - api_logs:/wexcommerce/api/logs
       - ./wexcommerce.key:/etc/ssl/wexcommerce.key
       - ./wexcommerce.crt:/etc/ssl/wexcommerce.crt
 
-  mongo:
-    image: mongo:latest
-    command: mongod --quiet --logpath /dev/null
-    restart: always
-    environment:
-      # Provide your credentials here
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: PASSWORD
-    ports:
-      - 27017:27017
-
-  backend:
-    build: 
+  wc-backend:
+    build:
       context: .
       dockerfile: ./backend/Dockerfile
     depends_on:
-      - api
+      - wc-api
     ports:
       - 8005:8005
     restart: always
 
-  nginx-backend:
-    build: 
+  wc-nginx-backend:
+    build:
       context: .
       dockerfile: ./backend/nginx/Dockerfile
     depends_on:
-      - backend
+      - wc-backend
     ports:
       - 8001:8001
     restart: always
@@ -384,27 +419,27 @@ services:
       - ./wexcommerce.key:/etc/ssl/wexcommerce.key
       - ./wexcommerce.crt:/etc/ssl/wexcommerce.crt
 
-  frontend:
-    build: 
+  wc-frontend:
+    build:
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
-      - api
+      - wc-api
     ports:
       - 8006:8006
     volumes:
       - cdn:/var/www/cdn/wexcommerce
     restart: always
 
-  nginx-frontend:
-    build: 
+  wc-nginx-frontend:
+    build:
       context: .
       dockerfile: ./frontend/nginx/Dockerfile
     depends_on:
-      - frontend
+      - wc-frontend
     ports:
-      - 80:80
-      - 443:443
+      - 8080:80
+      - 4443:443
     volumes:
       - cdn:/var/www/cdn/wexcommerce
       - ./wexcommerce.key:/etc/ssl/wexcommerce.key
@@ -413,6 +448,9 @@ services:
 
 volumes:
   cdn:
+  mongodb_data:
+  mongodb_config:
+  api_logs:
 ```
 
 Rebuild and run Docker images:

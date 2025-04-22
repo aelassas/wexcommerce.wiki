@@ -51,14 +51,14 @@ To restore wexCommerce demo database in Docker containers, proceed as follow:
     Replace <code>$PASSWORD</code> with your MongoDB password set in your `docker-compose.yml`.
 
 7. Get API Docker container name with the following command:<pre lang="Shell">docker container ls</pre>
-The name should be something like this: <code>src-api-1</code>
+The name should be something like this: <code>src-mi-api-1</code>
 
 8. Go to <i>wexcommerce-db/cdn</i> folder and copy the content of the folder in API container with the following commands: 
 ```
-docker cp ./cdn/categories src-api-1:/var/www/cdn/wexcommerce
-docker cp ./cdn/products src-api-1:/var/www/cdn/wexcommerce
+docker cp ./cdn/categories src-mi-api-1:/var/www/cdn/wexcommerce
+docker cp ./cdn/products src-mi-api-1:/var/www/cdn/wexcommerce
 ```
-Replace <code>src-api-1</code> with your API container name.
+Replace <code>src-mi-api-1</code> with your API container name.
 
 9. Go to the backend http://localhost:8001 and login with the following credentials:<br>
 **Admin user**: admin@wexcommerce.com<br>

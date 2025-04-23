@@ -126,6 +126,7 @@ WC_SMTP_PORT=587
 WC_SMTP_USER=USER
 WC_SMTP_PASS=PASSWORD
 WC_SMTP_FROM=admin@wexcommerce.com
+WC_CDN_ROOT=/var/www/cdn
 WC_CDN_USERS=/var/www/cdn/wexcommerce/users
 WC_CDN_TEMP_USERS=/var/www/cdn/wexcommerce/temp/users
 WC_CDN_CATEGORIES=/var/www/cdn/wexcommerce/categories

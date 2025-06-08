@@ -101,8 +101,9 @@ WC_CDN_TEMP_PRODUCTS=/var/www/cdn/wexcommerce/temp/products
 WC_WEBSITE_NAME=wexCommerce
 ```
 
-On Windows, install IIS and update the following settings with these values:
+On Windows, create `C:\inetpub\wwwroot\cdn` folder and add full access right to current user then update the following settings with these values:
 ```
+WC_CDN_ROOT=C:\inetpub\wwwroot\cdn
 WC_CDN_USERS=C:\inetpub\wwwroot\cdn\wexcommerce\users
 WC_CDN_TEMP_USERS=C:\inetpub\wwwroot\cdn\wexcommerce\temp\users
 WC_CDN_CATEGORIES=C:\inetpub\wwwroot\cdn\wexcommerce\categories
@@ -110,8 +111,6 @@ WC_CDN_TEMP_CATEGORIES=C:\inetpub\wwwroot\cdn\wexcommerce\temp\categories
 WC_CDN_PRODUCTS=C:\inetpub\wwwroot\cdn\wexcommerce\products
 WC_CDN_TEMP_PRODUCTS=C:\inetpub\wwwroot\cdn\wexcommerce\temp\products
 ```
-
-Add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn\wexcommerce`.
 
 If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `WC_DB_URI` otherwise replace `PASSWORD` in `WC_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider. 
 
@@ -156,12 +155,12 @@ npm run dev
 NEXT_PUBLIC_WC_SERVER_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
-NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
-NEXT_PUBLIC_WC_CDN_TEMP_USERS=http://localhost/cdn/wexcommerce/temp/users
-NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost/cdn/wexcommerce/categories
-NEXT_PUBLIC_WC_CDN_TEMP_CATEGORIES=http://localhost/cdn/wexcommerce/temp/categories
-NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost/cdn/wexcommerce/products
-NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=http://localhost/cdn/wexcommerce/temp/products
+NEXT_PUBLIC_WC_CDN_USERS=http://localhost:4005/cdn/wexcommerce/users
+NEXT_PUBLIC_WC_CDN_TEMP_USERS=http://localhost:4005/cdn/wexcommerce/temp/users
+NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost:4005/cdn/wexcommerce/categories
+NEXT_PUBLIC_WC_CDN_TEMP_CATEGORIES=http://localhost:4005/cdn/wexcommerce/temp/categories
+NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost:4005/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=http://localhost:4005/cdn/wexcommerce/temp/products
 ```
 
 Run the backend:
@@ -176,9 +175,9 @@ npm run dev
 NEXT_PUBLIC_WC_SERVER_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
-NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
-NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost/cdn/wexcommerce/categories
-NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_CDN_USERS=http://localhost:4005/cdn/wexcommerce/users
+NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost:4005/cdn/wexcommerce/categories
+NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost:4005/cdn/wexcommerce/products
 NEXT_PUBLIC_WC_FB_APP_ID=XXXXXXXXXX
 NEXT_PUBLIC_WC_APPLE_ID=XXXXXXXXXX
 NEXT_PUBLIC_WC_GG_APP_ID=XXXXXXXXXX
@@ -195,9 +194,9 @@ NEXT_PUBLIC_WC_CONTACT_EMAIL=info@wexcommerce.io
 
 You must configure the following options:
 ```
-NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
-NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost/cdn/wexcommerce/categories
-NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_CDN_USERS=http://localhost:4005/cdn/wexcommerce/users
+NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost:4005/cdn/wexcommerce/categories
+NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost:4005/cdn/wexcommerce/products
 NEXT_PUBLIC_WC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
 
@@ -224,22 +223,10 @@ npm install --force
 npm run dev
 ```
 
-5. Configure http://localhost/cdn
+5. Configure http://localhost:4005/cdn
 
-* On Windows, install IIS and create C:\inetpub\wwwroot\cdn folder.
-* On Linux, install Nginx and add cdn folder by changing /etc/nginx/sites-available/default as follows:
-```
-server {
-    listen 80 default_server;
-    server_name _;
-    
-    ...
-
-    location /cdn {
-      alias /var/www/cdn;
-    }
-}
-```
+* On Windows, create`C:\inetpub\wwwroot\cdn\bookcars` folder and add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn`.
+* On Linux, create `/var/www/cdn` folder and add full access permissions to the user who is running BookCars API on `/var/www/cdn`.
 
 6. Create an admin user from http://localhost:8005/sign-up
 

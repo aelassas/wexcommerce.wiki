@@ -207,24 +207,24 @@ Replace `localhost` with an IP or FQDN. That is if you access the backend from h
 ```
 NEXT_PUBLIC_WC_SERVER_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
-NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
-NEXT_PUBLIC_WC_CDN_TEMP_USERS=http://localhost/cdn/wexcommerce/temp/users
-NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost/cdn/wexcommerce/categories
-NEXT_PUBLIC_WC_CDN_TEMP_CATEGORIES=http://localhost/cdn/wexcommerce/temp/categories
-NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost/cdn/wexcommerce/products
-NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=http://localhost/cdn/wexcommerce/temp/products
+NEXT_PUBLIC_WC_CDN_USERS=http://localhost:4005/cdn/wexcommerce/users
+NEXT_PUBLIC_WC_CDN_TEMP_USERS=http://localhost:4005/cdn/wexcommerce/temp/users
+NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost:4005/cdn/wexcommerce/categories
+NEXT_PUBLIC_WC_CDN_TEMP_CATEGORIES=http://localhost:4005/cdn/wexcommerce/temp/categories
+NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost:4005/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=http://localhost:4005/cdn/wexcommerce/temp/products
 ```
 
-Replace `localhost` with an IP, hostname or FQDN.
+Replace `localhost` with your FQDN.
 
 7. Add /opt/wexcommerce/frontend/.env file and set the sollowing options:
 ```
 NEXT_PUBLIC_WC_SERVER_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
-NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
-NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost/cdn/wexcommerce/categories
-NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost/cdn/wexcommerce/products
+NEXT_PUBLIC_WC_CDN_USERS=http://localhost:4005/cdn/wexcommerce/users
+NEXT_PUBLIC_WC_CDN_CATEGORIES=http://localhost:4005/cdn/wexcommerce/categories
+NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost:4005/cdn/wexcommerce/products
 NEXT_PUBLIC_WC_FB_APP_ID=XXXXXXXXXX
 NEXT_PUBLIC_WC_APPLE_ID=XXXXXXXXXX
 NEXT_PUBLIC_WC_GG_APP_ID=XXXXXXXXXX
@@ -374,10 +374,10 @@ server
 	access_log /var/log/nginx/wexcommerce.frontend.access.log;
 	error_log /var/log/nginx/wexcommerce.frontend.error.log;
 
-	location /cdn
-	{
-		alias /var/www/cdn;
-	}
+	#location /cdn
+	#{
+	#	alias /var/www/cdn;
+	#}
 
 	location /
 	{

@@ -15,7 +15,7 @@ If you are using MongoDB Atlas, put your MongoDB Atlas URI in `--uri=` command l
 mongorestore --verbose --drop --gzip --uri="mongodb://admin:$PASSWORD@127.0.0.1:27017/bookcars?authSource=admin&appName=wexcommerce" --nsInclude="wexcommerce.*" --nsFrom="wexcommerce.*" --nsTo="wexcommerce.*" --archive=wexcommerce.gz
 ```
 
-Unzip cdn.zip on your web server so that the files will be accessible through http://localhost/cdn/wexcommerce/
+Copy the content of `cdn` in /var/www/cdn/wexcommerce on Linux or C:\inetpub\wwwroot\cdn\wexcommerce on Windows.
 
 cdn/wexcommerce/ contains the following folders:
 
@@ -23,6 +23,8 @@ cdn/wexcommerce/ contains the following folders:
 * cdn/wexcommerce/categories: This folder contains categories images.
 * cdn/wexcommerce/products: This folder contains products images.
 * cdn/wexcommerce/temp: This folder contains temporay files.
+
+Finally, add full access permissions to the user who is running wexCommerce API on /var/www/cdn/wexcommerce on Linux or C:\inetpub\wwwroot\cdn\wexcommerce on Windows.
 
 **Admin user**: admin@wexcommerce.com<br>
 **Password**: sh0ppingC4rt<br>

@@ -52,12 +52,13 @@ Uses **JWT** for authentication with public and private routes. Middlewares are 
 ```
 /backend
 ├── src/
+│   ├── common/           # common utilities
+│   ├── config/           # Environment configs
+│   ├── controllers/      # Business logic
+│   ├── lang/             # i18n translations
+│   ├── middlewares/      # Auth, error handling, etc.
 │   ├── models/           # Mongoose models
 │   ├── routes/           # Express route handlers
-│   ├── controllers/      # Business logic
-│   ├── middlewares/      # Auth, error handling, etc.
-│   ├── config/           # Environment configs
-│   ├── lang/             # i18n translations
 │   ├── stripe.ts         # Stripe logic
 │   ├── paypal.ts         # PayPal logic
 │   ├── app.ts            # App instance

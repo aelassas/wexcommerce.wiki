@@ -71,14 +71,14 @@ sudo ln -s /opt/wexcommerce/__scripts/wc-deploy.sh /usr/local/bin/wc-deploy
 sudo cp /opt/wexcommerce/__services/wexcommerce.service /etc/systemd/system
 sudo systemctl enable wexcommerce.service
 
-sudo cp /opt/wexcommerce/__services/wexcommerce-backend.service /etc/systemd/system
-sudo systemctl enable wexcommerce-backend.service
+sudo cp /opt/wexcommerce/__services/wexcommerce-admin.service /etc/systemd/system
+sudo systemctl enable wexcommerce-admin.service
 
 sudo cp /opt/wexcommerce/__services/wexcommerce-frontend.service /etc/systemd/system
 sudo systemctl enable wexcommerce-frontend.service
 ```
 
-5. Add /opt/wexcommerce/api/.env file:
+5. Add /opt/wexcommerce/backend/.env file:
 
 ```
 NODE_ENV = production
@@ -109,7 +109,7 @@ WC_CDN_CATEGORIES=/var/www/cdn/wexcommerce/categories
 WC_CDN_TEMP_CATEGORIES=/var/www/cdn/wexcommerce/temp/categories
 WC_CDN_PRODUCTS=/var/www/cdn/wexcommerce/products
 WC_CDN_TEMP_PRODUCTS=/var/www/cdn/wexcommerce/temp/products
-WC_BACKEND_HOST=http://localhost:8005/
+WC_ADMIN_HOST=http://localhost:8005/
 WC_FRONTEND_HOST=http://localhost/
 WC_DEFAULT_LANGUAGE=en
 WC_DEFAULT_CURRENCY=$
@@ -135,7 +135,7 @@ WC_SMTP_USER=USER
 WC_SMTP_PASS=PASSWORD
 WC_SMTP_FROM=admin@wexcommerce.com
 WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
-WC_BACKEND_HOST=http://localhost:8001/
+WC_ADMIN_HOST=http://localhost:8001/
 WC_FRONTEND_HOST=http://localhost/
 WC_WEBSITE_NAME=wexCommerce
 ```
@@ -158,7 +158,7 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 The following settings are very important and if they are not set properly, authentication won't work:
 ```
 WC_AUTH_COOKIE_DOMAIN=localhost
-WC_BACKEND_HOST=http://localhost:8001/
+WC_ADMIN_HOST=http://localhost:8001/
 WC_FRONTEND_HOST=http://localhost/
 ```
 
@@ -201,9 +201,9 @@ WC_PRIVATE_KEY=/etc/ssl/wexcommerce.com.key
 WC_CERTIFICATE=/etc/ssl/wexcommerce.com.crt
 ```
 
-Replace `localhost` with an IP or FQDN. That is if you access the backend from https://\<FQDN\>:8001/. `WC_BACKEND_HOST` should be https://\<FQDN\>:3001/. The same goes for `WC_FRONTEND_HOST`. And `WC_AUTH_COOKIE_DOMAIN` should be FQDN.
+Replace `localhost` with an IP or FQDN. That is if you access the admin panel from https://\<FQDN\>:8001/. `WC_ADMIN_HOST` should be https://\<FQDN\>:3001/. The same goes for `WC_FRONTEND_HOST`. And `WC_AUTH_COOKIE_DOMAIN` should be FQDN.
 
-6. Add /opt/wexcommerce/backend/.env file and set the following options:
+6. Add /opt/wexcommerce/admin/.env file and set the following options:
 ```
 NEXT_PUBLIC_WC_SERVER_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
@@ -248,7 +248,7 @@ NEXT_PUBLIC_WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 ```
 You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
-8. Add your domain name to `backend/next.config.mjs`:
+8. Add your domain name to `admin/next.config.mjs`:
 ```js
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -256,7 +256,7 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     //
-    // Add your backend domain here
+    // Add your admin panel domain here
     //
     remotePatterns: [
       {
@@ -279,7 +279,7 @@ const nextConfig = {
   //
   compress: false,
   //
-  // Add your backend domain here
+  // Add your admin panel domain here
   //
   experimental: {
     serverActions: {
@@ -398,7 +398,7 @@ server
 }
 
 #
-# backend
+# admin panel
 #
 server
 {
@@ -413,8 +413,8 @@ server
 	include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
 	ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
 
-	access_log /var/log/nginx/wexcommerce.backend.access.log;
-	error_log /var/log/nginx/wexcommerce.backend.error.log;
+	access_log /var/log/nginx/wexcommerce.admin.access.log;
+	error_log /var/log/nginx/wexcommerce.admin.error.log;
 
 	location /
 	{
@@ -457,6 +457,6 @@ sudo ufw allow 8001/tcp
 wc-deploy all
 ```
 
-wexCommerce backend is accessible on port 8001 and the frontend is accessible on port 80.
+wexCommerce admin panel is accessible on port 8001 and the frontend is accessible on port 80.
 
-You can change language and currency from settings page from the backend.
+You can change language and currency from settings page from the admin panel.

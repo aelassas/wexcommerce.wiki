@@ -39,10 +39,10 @@ services:
     depends_on:
       - mongo
 
-  wc-api:
+  wc-backend:
     build:
       context: .
-      dockerfile: ./api/Dockerfile
+      dockerfile: ./backend/Dockerfile
     restart: always
     ports:
       - 4005:4005
@@ -50,24 +50,24 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/wexcommerce
-      - api_logs:/wexcommerce/api/logs
+      - backend_logs:/wexcommerce/backend/logs
 
-  wc-backend:
+  wc-admin:
     build:
       context: .
-      dockerfile: ./backend/Dockerfile
+      dockerfile: ./admin/Dockerfile
     depends_on:
-      - wc-api
+      - wc-backend
     ports:
       - 8005:8005
     restart: always
 
-  wc-nginx-backend:
+  wc-nginx-admin:
     build:
       context: .
-      dockerfile: ./backend/nginx/Dockerfile
+      dockerfile: ./admin/nginx/Dockerfile
     depends_on:
-      - wc-backend
+      - wc-admin
     ports:
       - 8001:8001
     restart: always
@@ -77,7 +77,7 @@ services:
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
-      - wc-api
+      - wc-backend
     ports:
       - 8006:8006
     volumes:
@@ -101,9 +101,9 @@ volumes:
   cdn:
   mongodb_data:
   mongodb_config:
-  api_logs:
+  backend_logs:
 ```
-4. Create `./api/.env.docker`:
+4. Create `./backend/.env.docker`:
 ```
 NODE_ENV=development
 WC_PORT=4005
@@ -133,7 +133,7 @@ WC_CDN_CATEGORIES=/var/www/cdn/wexcommerce/categories
 WC_CDN_TEMP_CATEGORIES=/var/www/cdn/wexcommerce/temp/categories
 WC_CDN_PRODUCTS=/var/www/cdn/wexcommerce/products
 WC_CDN_TEMP_PRODUCTS=/var/www/cdn/wexcommerce/temp/products
-WC_BACKEND_HOST=http://localhost:8001/
+WC_ADMIN_HOST=http://localhost:8001/
 WC_FRONTEND_HOST=http://localhost/
 WC_DEFAULT_LANGUAGE=en
 WC_DEFAULT_CURRENCY=$
@@ -176,7 +176,7 @@ If you want to test PayPal in [production mode](https://developer.paypal.com/api
 WC_PAYPAL_SANDBOX=false
 ```
 
-5. Create `./backend/.env.docker`:
+5. Create `./admin/.env.docker`:
 ```
 NEXT_PUBLIC_WC_SERVER_API_HOST=http://api:4005
 NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
@@ -225,12 +225,12 @@ docker compose up
 
 If you want to rebuild and run the images, run the following command:
 ```bash
-docker compose up --build --force-recreate --no-deps api backend frontend
+docker compose up --build --force-recreate --no-deps backend admin frontend
 ```
 
 If you want to rebuild and run the images without cache, run the following command:
 ```bash
-docker compose build --no-cache api backend frontend
+docker compose build --no-cache backend admin frontend
 docker compose up
 ```
 
@@ -238,7 +238,7 @@ docker compose up
 To restore the demo database, follow these [instructions](https://github.com/aelassas/wexcommerce/wiki/Demo-Database#docker).
 
 ## SSL
-This section will walk you through how to enable SSL in the API, the backend and the frontend.
+This section will walk you through how to enable SSL in the backend server, the admin panel and the frontend.
 
 Copy your private key `wexcommerce.key` and your certificate `wexcommerce.crt` in `./`.
 
@@ -254,8 +254,8 @@ WC_BACKEND_HOST=https://domain.com:8001/
 WC_FRONTEND_HOST=https://domain.com/
 ```
 
-### Backend
-For the backend, update the following options in `./backend/.env.docker`:
+### Admin Panel
+For the admin panel, update the following options in `./admin/.env.docker`:
 ```
 NEXT_PUBLIC_WC_CLIENT_API_HOST=https://domain.com:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
@@ -266,7 +266,7 @@ NEXT_PUBLIC_WC_CDN_PRODUCTS=https://domain.com/cdn/wexcommerce/products
 NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=https://domain.com/cdn/wexcommerce/temp/products
 ```
 
-Then, update `./backend/nginx/nginx.conf` as follows to enable SSL:
+Then, update `./admin/nginx/nginx.conf` as follows to enable SSL:
 ```
 server
 {
@@ -279,7 +279,7 @@ server
 
 	location /
 	{
-		proxy_pass http://backend:8005;
+		proxy_pass http://admin:8005;
 
 		proxy_http_version 1.1;
 		proxy_read_timeout 900;
@@ -382,10 +382,10 @@ services:
     depends_on:
       - mongo
 
-  wc-api:
+  wc-backend:
     build:
       context: .
-      dockerfile: ./api/Dockerfile
+      dockerfile: ./backend/Dockerfile
     restart: always
     ports:
       - 4005:4005
@@ -393,26 +393,26 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/wexcommerce
-      - api_logs:/wexcommerce/api/logs
+      - backend_logs:/wexcommerce/backend/logs
       - ./wexcommerce.key:/etc/ssl/wexcommerce.key
       - ./wexcommerce.crt:/etc/ssl/wexcommerce.crt
 
-  wc-backend:
+  wc-admin:
     build:
       context: .
-      dockerfile: ./backend/Dockerfile
+      dockerfile: ./admin/Dockerfile
     depends_on:
-      - wc-api
+      - wc-backend
     ports:
       - 8005:8005
     restart: always
 
-  wc-nginx-backend:
+  wc-nginx-admin:
     build:
       context: .
-      dockerfile: ./backend/nginx/Dockerfile
+      dockerfile: ./admin/nginx/Dockerfile
     depends_on:
-      - wc-backend
+      - wc-admin
     ports:
       - 8001:8001
     restart: always
@@ -425,7 +425,7 @@ services:
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
-      - wc-api
+      - wc-backend
     ports:
       - 8006:8006
     volumes:
@@ -451,10 +451,10 @@ volumes:
   cdn:
   mongodb_data:
   mongodb_config:
-  api_logs:
+  backend_logs:
 ```
 
 Rebuild and run Docker images:
 ```bash
-docker compose up --build --force-recreate --no-deps api nginx-backend nginx-frontend
+docker compose up --build --force-recreate --no-deps api nginx-admin nginx-frontend
 ```

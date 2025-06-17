@@ -225,12 +225,12 @@ docker compose up
 
 If you want to rebuild and run the images, run the following command:
 ```bash
-docker compose up --build --force-recreate --no-deps backend admin frontend
+docker compose up --build --force-recreate --no-deps wc-backend wc-admin wc-frontend
 ```
 
 If you want to rebuild and run the images without cache, run the following command:
 ```bash
-docker compose build --no-cache backend admin frontend
+docker compose build --no-cache wc-backend wc-admin wc-frontend
 docker compose up
 ```
 
@@ -244,8 +244,8 @@ Copy your private key `wexcommerce.key` and your certificate `wexcommerce.crt` i
 
 `wexcommerce.key` will be loaded as `/etc/ssl/wexcommerce.key` and `wexcommerce.crt` will be loaded as `/etc/ssl/wexcommerce.crt` in `./docker-compose.yml`.
 
-### API
-For the API, update `./api/.env.docker` as follows to enable SSL:
+### Backend
+For the backend server, update `./backend/.env.docker` as follows to enable SSL:
 ```
 WC_HTTPS=true
 WC_PRIVATE_KEY=/etc/ssl/wexcommerce.key

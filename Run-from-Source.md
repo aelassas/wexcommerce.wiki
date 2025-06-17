@@ -35,7 +35,7 @@ Restart MongoDB service.
 sudo git clone https://github.com/aelassas/wexcommerce.git
 ```
 
-2. Add api/.env file:
+2. Add backend/.env file:
 
 ```
 NODE_ENV=development
@@ -66,7 +66,7 @@ WC_CDN_CATEGORIES=/var/www/cdn/wexcommerce/categories
 WC_CDN_TEMP_CATEGORIES=/var/www/cdn/wexcommerce/temp/categories
 WC_CDN_PRODUCTS=/var/www/cdn/wexcommerce/products
 WC_CDN_TEMP_PRODUCTS=/var/www/cdn/wexcommerce/temp/products
-WC_BACKEND_HOST=http://localhost:8005/
+WC_ADMIN_HOST=http://localhost:8005/
 WC_FRONTEND_HOST=http://localhost:8006/
 WC_DEFAULT_LANGUAGE=en
 WC_DEFAULT_CURRENCY=$
@@ -143,14 +143,14 @@ If you want to test PayPal in [production mode](https://developer.paypal.com/api
 WC_PAYPAL_SANDBOX=false
 ```
 
-Run the api:
+Run the backend server:
 ```
-cd ./api
+cd ./backend
 npm install
 npm run dev
 ```
 
-3. Add backend/.env file and set the following options:
+3. Add admin/.env file and set the following options:
 ```
 NEXT_PUBLIC_WC_SERVER_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
@@ -163,9 +163,9 @@ NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost:4005/cdn/wexcommerce/products
 NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=http://localhost:4005/cdn/wexcommerce/temp/products
 ```
 
-Run the backend:
+Run the admin panel:
 ```
-cd ./backend
+cd ./admin
 npm install --force
 npm run dev
 ```

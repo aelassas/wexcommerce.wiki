@@ -6,6 +6,17 @@ wexCommerce is composed of a frontend and an admin dashboard. From the frontend,
 
 A key design decision was made to use TypeScript instead of JavaScript due to its numerous advantages. TypeScript offers strong typing, tooling, and integration, resulting in high-quality, scalable, more readable and maintainable code that is easy to debug and test.
 
+For developers who value creative freedom and technical control, traditional ecommerce platforms like Shopify can feel restrictive. While Shopify's templates offer quick setup, and their Storefront API provides some flexibility, neither solution delivers the complete architectural freedom that modern developers crave.
+
+This project emerged from a desire to build without boundaries – a fully customizable ecommerce solution where every aspect is within your control. This open-source platform empowers developers to:
+
+- **Own the UI/UX**: Design unique customer experiences without fighting against template limitations
+- **Control the Backend**: Implement custom business logic and data structures that perfectly match your requirements
+- **Master DevOps**: Deploy, scale, and monitor your application with your preferred tools and workflows
+- **Extend Freely**: Add new features and integrations without platform constraints or additional fees
+
+By choosing this stack, you're not just building a store – you're investing in a foundation that can evolve with your needs, backed by robust open-source technologies and a growing developer community.
+
 # Features
 
 * Stock management

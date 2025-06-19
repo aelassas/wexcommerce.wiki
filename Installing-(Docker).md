@@ -178,7 +178,7 @@ WC_PAYPAL_SANDBOX=false
 
 5. Create `./admin/.env.docker`:
 ```
-NEXT_PUBLIC_WC_SERVER_API_HOST=http://api:4005
+NEXT_PUBLIC_WC_SERVER_API_HOST=http://wc-backend:4005
 NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
 NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users
@@ -189,7 +189,7 @@ NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=http://localhost/cdn/wexcommerce/temp/products
 ```
 6. Create `./frontend/.env.docker`:
 ```
-NEXT_PUBLIC_WC_SERVER_API_HOST=http://api:4005
+NEXT_PUBLIC_WC_SERVER_API_HOST=http://wc-backend:4005
 NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
 NEXT_PUBLIC_WC_CDN_USERS=http://localhost/cdn/wexcommerce/users

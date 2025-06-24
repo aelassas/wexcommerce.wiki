@@ -223,6 +223,8 @@ You can find PayPal client id in [PayPal Developer Dashboard](https://developer.
 docker compose up
 ```
 
+If you run wexCommerce for the first time, you'll start from an empty database. An admin user is automatically created with the email provided in `WC_ADMIN_EMAIL` in `backend/.env.docker` and `sh0ppingC4rt` as password. Change the password once you login to the admin panel.
+
 If you want to rebuild and run the images, run the following command:
 ```bash
 docker compose up --build --force-recreate --no-deps wc-backend wc-admin wc-frontend

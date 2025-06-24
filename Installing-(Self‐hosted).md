@@ -203,6 +203,13 @@ WC_CERTIFICATE=/etc/ssl/wexcommerce.com.crt
 
 Replace `localhost` with an IP or FQDN. That is if you access the admin panel from https://\<FQDN\>:8001/. `WC_ADMIN_HOST` should be https://\<FQDN\>:3001/. The same goes for `WC_FRONTEND_HOST`. And `WC_AUTH_COOKIE_DOMAIN` should be FQDN.
 
+If you don't want to use the demo database, create an admin user by running the following command from `backend` to create admin user:
+```
+npm run setup
+```
+
+It will create an admin user with the email provided in `WC_ADMIN_EMAIL` in `backend/.env` and `sh0ppingC4rt` as password. Change the password once you log in to admin panel.
+
 6. Add /opt/wexcommerce/admin/.env file and set the following options:
 ```
 NEXT_PUBLIC_WC_SERVER_API_HOST=http://localhost:4005

@@ -1,1 +1,1 @@
-Copyright © 2025 Akram El Assas. All rights reserved.
+Copyright © Akram El Assas. All rights reserved.

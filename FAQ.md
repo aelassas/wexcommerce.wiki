@@ -44,3 +44,17 @@ Once you finished with .env, restart wexcommerce.service:
 ```
 sudo systemctl restart wexcommerce.service
 ```
+
+## How to create admin account?
+
+If you don't want to use the demo database, create an admin user by running the following command from `backend` to create admin user:
+```
+npm run setup
+```
+
+It will create an admin user with the email provided in `WC_ADMIN_EMAIL` in `backend/.env` and `sh0ppingC4rt` as password. Change the password once you log in to admin panel.
+
+To delete the admin user with the email provided in `WC_ADMIN_EMAIL`, run the following command from `backend`:
+```
+npm run reset
+```

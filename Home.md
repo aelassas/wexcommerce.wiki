@@ -17,15 +17,32 @@ This project emerged from a desire to build without boundaries – a fully custo
 
 By choosing this stack, you're not just building a store – you're investing in a foundation that can evolve with your needs, backed by robust open-source technologies and a growing developer community.
 
-# Features
+## Features
 
+### 🛒 Commerce Management
 * Stock management
 * Order management
 * Payment management
 * Customer management
-* Multiple payment options (Credit Card, Cash On Delivery, Wire Transfer, PayPal, Google Pay, Apple Pay, Link)
-* Operational Stripe Payment Gateway
-* Multiple delivery options (Home delivery, Store withdrawal)
-* Multiple language support (English, French)
-* Multiple login options (Google, Facebook, Apple, Email)
-* Responsive backend and frontend
+
+### 💳 Flexible Payments
+* [Multiple payment gateways supported (Stripe, PayPal)](https://github.com/aelassas/wexcommerce/wiki/Payment-Gateways)
+* Multiple payment methods: Credit Card, Cash on Delivery, Wire Transfer, PayPal, Google Pay, Apple Pay, Link
+
+### 🚚 Delivery Options
+* Home delivery
+* Store withdrawal
+
+### 🌍 Internationalization & Access
+* Multiple language support: English, French
+* Multiple login options: Google, Facebook, Apple, Email
+
+### 🛡️ Security & Performance
+* Secure against XSS, XST, CSRF, MITM, and DDoS attacks
+* Responsive admin panel and frontend
+* SEO-compliant: product pages are indexable by search engines for better visibility
+* [Docker](https://www.docker.com/) support for easy deployment and a better developer experience
+
+### 🖥️ Supported Platforms
+* Web
+* Docker

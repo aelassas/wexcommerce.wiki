@@ -210,6 +210,11 @@ npm run setup
 
 It will create an admin user with the email provided in `WC_ADMIN_EMAIL` in `backend/.env` and `sh0ppingC4rt` as password. Change the password once you log in to admin panel.
 
+To delete the admin user with the email provided in `WC_ADMIN_EMAIL`, run the following command from `backend`:
+```
+npm run reset
+```
+
 6. Add /opt/wexcommerce/admin/.env file and set the following options:
 ```
 NEXT_PUBLIC_WC_SERVER_API_HOST=http://localhost:4005

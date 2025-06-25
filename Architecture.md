@@ -13,7 +13,7 @@ wexCommerce is built using modern technologies with a strong emphasis on **TypeS
 | **Backend**    | Node.js, Express.js, MongoDB, JWT, Stripe SDK, PayPal SDK      |
 | **Frontend**   | Next.js, MUI, Stripe, PayPal                                   |
 | **Admin Panel**| Next.js, MUI                                                   |
-| **Shared**     | TypeScript, ESLint, Husky                                      |
+| **Shared**     | TypeScript, ESLint, Husky, Docker                                  |
 
 ## Platform Highlights
 

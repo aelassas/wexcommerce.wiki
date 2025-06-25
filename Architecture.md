@@ -18,7 +18,7 @@ wexCommerce is built using modern technologies with a strong emphasis on **TypeS
 ## Platform Highlights
 
 - **Secure Authentication**: JWT-based auth ensures secure and stateless login flows for all users (customers, admins).
-- **Payment Integration**: Seamless payments with support for both Stripe and PayPal, including web and mobile flows.
+- **Payment Integration**: Seamless payments with support for both Stripe and PayPal, including web flow.
 - **Internationalization (i18n)**: Multi-language support is built-in using a shared translation structure for consistency across all platforms.
 - **Live Availability and Scheduling**: Real-time product availability, pricing, and conflict-free checkout logic.
 - **Reusable Components**: A large collection of shared UI components across frontend and admin apps to ensure consistent UX and reduce duplication.
@@ -27,7 +27,7 @@ This architecture empowers developers to scale the product efficiently, onboard 
 
 ## TypeScript Across the Stack
 
-All core components of wexCommerce are written in TypeScript, including backend APIs, web apps, and the mobile app. Shared types and interfaces live in a centralized package to maintain consistency between the different apps.
+All core components of wexCommerce are written in TypeScript, including backend APIs and web apps. Shared types and interfaces live in a centralized package to maintain consistency between the different apps.
 
 ### Shared Types
 
@@ -41,7 +41,7 @@ All core components of wexCommerce are written in TypeScript, including backend 
 </p>
 -->
 
-The wexCommerce Backend is a modular, scalable REST API built using Node.js, Express, and MongoDB, following the Model-View-Controller (MVC) architectural pattern. It serves as the central data and business logic layer for all platform clients, including the customer-facing frontend web app, the admin panel, and the mobile app.
+The wexCommerce Backend is a modular, scalable REST API built using Node.js, Express, and MongoDB, following the Model-View-Controller (MVC) architectural pattern. It serves as the central data and business logic layer for all platform clients, including the customer-facing frontend web app, and the admin panel.
 
 This unified API architecture ensures consistent data handling, centralized security, and maintainable code across the ecosystem. The backend is designed to be:
 
@@ -157,7 +157,7 @@ wexCommerce uses a monorepo layout with shared packages:
 ├── reactjs-social-login/   # Social login utility (Google, Apple, Facebook, etc.)
 ```
 
-These packages are used across backend, frontend, admin panel, and mobile app for consistency.
+These packages are used across backend, frontend, and admin panel for consistency.
 
 ## Architecture Principles
 
@@ -220,7 +220,7 @@ To maintain high code quality and consistency across the project, **wexCommerce*
 | `typeCheck`  | Ensures type safety using the TypeScript compiler                          |
 | `sizeCheck`  | Prevents committing unusually large files that may affect performance       |
 
-These checks are enforced for all codebases — backend, frontend, admin panel, and mobile app.
+These checks are enforced for all codebases — backend, frontend, and admin panel.
 
 ### Benefits for Developers
 
@@ -238,7 +238,7 @@ The logic for these checks is implemented in a custom script located at:
 
 This script:
 
-- Runs tasks concurrently per workspace (e.g., `frontend`, `backend`, `mobile`)
+- Runs tasks concurrently per workspace (e.g., `frontend`, `backend`)
 - Adapts to Docker environments if needed
 - Supports selective linting and type-checking
 - Logs summaries and failures clearly
@@ -282,7 +282,7 @@ wexCommerce uses **GitHub Actions** for automated Continuous Integration (CI), e
 
 **What it does:**
 - Installs dependencies
-- Builds shared packages and each app (backend, frontend, admin panel, mobile)
+- Builds shared packages and each app (backend, frontend, admin panel)
 - Verifies successful compilation
 
 This workflow helps maintain consistency and guarantees that the entire project is in a shippable state.

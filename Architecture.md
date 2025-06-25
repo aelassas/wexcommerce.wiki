@@ -22,6 +22,7 @@ wexCommerce is built using modern technologies with a strong emphasis on **TypeS
 - **Internationalization (i18n)**: Multi-language support is built-in using a shared translation structure for consistency across all platforms.
 - **Live Availability and Scheduling**: Real-time product availability, pricing, and conflict-free checkout logic.
 - **Reusable Components**: A large collection of shared UI components across frontend and admin apps to ensure consistent UX and reduce duplication.
+- **Docker-based workflow**: All apps are containerized using Docker, allowing consistent development and production environments across teams and deployments.
 
 This architecture empowers developers to scale the product efficiently, onboard new features with confidence, and deliver a seamless experience to both end users and administrators.
 
@@ -177,7 +178,7 @@ wexCommerce provides a Docker-first setup to support a smooth and consistent dev
   - Uses `nodemon` inside Docker for automatic server restarts on file changes.
   - Fast feedback loop while writing API logic or working with MongoDB.
 - **Frontend & Admin Panel**
-  - Built using Vite with Hot Module Replacement (HMR) enabled.
+  - Built using Next.js with Hot Module Replacement (HMR) enabled.
   - Mounted as bind volumes in Docker to reflect code changes instantly.
 - **MongoDB**
   - Runs as a container alongside the backend for easy local setup.

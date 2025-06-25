@@ -123,3 +123,23 @@ The **admin panel** is also built with **Next.js** and **MUI**. It provides tool
 ```
 
 Type definitions are shared from: `./packages/wexcommerce-types`
+
+## Shared Packages
+
+wexCommerce uses a monorepo layout with shared packages:
+```
+/packages
+├── wexcommerce-types/      # Shared TypeScript interfaces and models
+├── wexcommerce-helper/     # Common utilities (dates, formatting, etc.)
+├── reactjs-social-login/   # Social login utility (Google, Apple, Facebook, etc.)
+```
+
+These packages are used across backend, frontend, admin panel, and mobile app for consistency.
+
+## Architecture Principles
+
+- ✅ Modularity: Each component is cleanly separated and easy to maintain.
+- 🧠 Type-Safety: Powered by TypeScript, with shared types and validation.
+- 🔁 Reusability: Core logic is abstracted into shared packages.
+- 🌍 Internationalization: Supports multiple languages with i18n.
+- 🔒 Security: Enforced via JWT, role-based access, and validation layers.

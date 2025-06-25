@@ -1,5 +1,3 @@
-# wexCommerce Software Architecture
-
 This section provides a comprehensive overview of the **wexCommerce platform architecture**, covering:
 
 - ✅ Backend (Backend server)

@@ -276,7 +276,7 @@ You can manually run the checks using:
 npm run pre-commit
 ```
 
-This is useful if you want to validate your code before pushing without triggering a full commit.
+This is useful if you want to validate your code before pushing without triggering a full commit. Note that you need to stage the files first.
 
 ### Docker Awareness
 

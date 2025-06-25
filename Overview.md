@@ -1,5 +1,7 @@
 ## Frontend
 
+From the frontend, customers can browse products, add them to their cart, and complete purchases with various payment methods including Credit Card, PayPal, Google Pay, Apple Pay, Link, Cash on Delivery, and Wire Transfer. They can register or log in using Google, Facebook, Apple, or Email, and view their order history and track their deliveries.
+
 ![Frontend](https://wexcommerce.github.io/content/frontend-0-tiny.png)
 ![Frontend](https://wexcommerce.github.io/content/frontend-1.png)
 ![Frontend](https://wexcommerce.github.io/content/frontend-7-bis.png)
@@ -10,7 +12,9 @@
 ![Frontend](https://wexcommerce.github.io/content/frontend-5.png)
 ![Frontend](https://wexcommerce.github.io/content/frontend-6.png)
 
-## Backend
+## Admin Panel
+
+From the admin panel, admins can manage products, categories, orders, payments, customers, and general store settings such as default language, currency, delivery and shipping options, and accepted payment methods.
 
 ![Backend](https://wexcommerce.github.io/content/backend-1.png)
 ![Backend](https://wexcommerce.github.io/content/backend-2.png)

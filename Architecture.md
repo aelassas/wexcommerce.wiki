@@ -211,7 +211,7 @@ For more information, checkout [Docker documentation](https://github.com/aelassa
 
 ## Codebase Overview
 
-wexCommerce is a mature, full-featured platform with a large and well-structured codebase. As of now, the repository contains over **54,000 lines of code** across the backend, frontend, admin panel, mobile app, shared packages, and test suites.
+wexCommerce is a mature, full-featured platform with a large and well-structured codebase. As of now, the repository contains over **54,000 lines of code** across the backend, frontend, admin panel, shared packages, and test suites.
 
 This scale reflects:
 - Deep feature coverage across all platforms

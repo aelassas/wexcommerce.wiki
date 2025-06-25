@@ -1,4 +1,4 @@
-## wexCommerce Software Architecture
+# wexCommerce Software Architecture
 
 This section provides a comprehensive overview of the **wexCommerce platform architecture**, covering:
 
@@ -8,7 +8,7 @@ This section provides a comprehensive overview of the **wexCommerce platform arc
 
 wexCommerce is built using modern technologies with a strong emphasis on **TypeScript**, scalability, modularity, and developer experience.
 
-### Technologies Overview
+## Technologies Overview
 
 | Component      | Technologies Used                                              |
 |----------------|----------------------------------------------------------------|
@@ -17,16 +17,14 @@ wexCommerce is built using modern technologies with a strong emphasis on **TypeS
 | **Admin Panel**| Next.js, MUI                                                   |
 | **Shared**     | TypeScript, ESLint, Husky                                      |
 
-### TypeScript Across the Stack
+## TypeScript Across the Stack
 
-wexCommerce uses **TypeScript** for all backend and frontend codebases for the following reasons:
+All core components of wexCommerce are written in TypeScript, including backend APIs, web apps, and the mobile app. Shared types and interfaces live in a centralized package to maintain consistency between the different apps.
 
-- Provides strong static typing
-- Enhances code readability and maintainability
-- Enables better developer tooling and autocomplete
-- Improves reliability and testability
+### Shared Types
 
-Shared types are stored in a dedicated package: `./packages/wexcommerce-types`
+- Shared types are defined in: `./packages/wexcommerce-types`
+- Ensures consistent request/response models across all clients
 
 ## Backend
 <!--
@@ -35,19 +33,40 @@ Shared types are stored in a dedicated package: `./packages/wexcommerce-types`
 </p>
 -->
 
-The **wexCommerce Backend** is built using **Node.js**, **Express**, and **MongoDB**. It follows the **MVC architecture** and serves as the backend for the admin panel and frontend.
+The wexCommerce Backend is a modular, scalable REST API built using Node.js, Express, and MongoDB, following the Model-View-Controller (MVC) architectural pattern. It serves as the central data and business logic layer for all platform clients, including the customer-facing frontend web app, the admin panel, and the mobile app.
 
-**Security:**  
-Uses **JWT** for authentication with public and private routes. Middlewares are used for validating requests and enforcing authentication.
+This unified API architecture ensures consistent data handling, centralized security, and maintainable code across the ecosystem. The backend is designed to be:
 
-**Main Entry Points:**
+- **Modular:** Clean folder structure and reusable components (controllers, models, middlewares)
+- **Extensible:** Easy to add new features, such as additional payment providers or modules
+- **Secure:** JWT-based authentication, middleware-based authorization, and robust request validation
+- **Scalable:** Supports high concurrency and real-time updates with efficient MongoDB queries and indexing
 
-- `./backend/src/index.ts`: Main backend entry point
-- `./backend/src/app.ts`: Express app and middleware setup
-- `./backend/src/stripe.ts`: Stripe payment integration
-- `./backend/src/paypal.ts`: PayPal integration
+In addition to core CRUD operations, the backend also handles:
 
-**Structure:**
+- User authentication and authorization
+- Payment processing via Stripe and PayPal
+- Booking availability and scheduling
+- Location-based search and filtering
+- Push notification triggers
+- Multi-language support through dynamic i18n content
+
+The backend also includes setup scripts for data seeding, environment configuration, and test coverage to streamline development, testing, and deployment.
+
+### Security
+
+- Uses JWT for user authentication (access & refresh tokens)
+- Public and private routes protected via middleware
+- Input validation, sanitization, and error handling via middlewares
+
+### Core Entry Points
+
+- `src/index.ts`: Entry point and server bootstrap
+- `src/app.ts`: Express app creation, middleware registration
+- `src/payment/stripe.ts`: Stripe integration (checkout, webhooks)
+- `src/payment/paypal.ts`: PayPal integration
+
+### Structure
 
 ```
 /backend
@@ -68,16 +87,16 @@ Uses **JWT** for authentication with public and private routes. Middlewares are 
 
 ## Frontend
 
-The **frontend web app** is built with **Next.js** and **MUI**. It allows users to search for available products, view details, and complete checkout via Stripe or PayPal.
+The Frontend Web App is built with Next.js and MUI, offering a smooth shopping experience for customers.
 
-**Key Features:**
+### Features
 
 - Live search (products)
 - Real-time availability and pricing
 - Secure Stripe & PayPal checkout
 - User account management
 
-**Structure:**
+## Structure
 
 ```
 /frontend
@@ -94,18 +113,16 @@ The **frontend web app** is built with **Next.js** and **MUI**. It allows users 
 │   ├── middleware.ts     # Middlewares
 ```
 
-Type definitions are shared from: `./packages/wexcommerce-types`
-
 ## Admin Panel
 
-The **admin panel** is also built with **Next.js** and **MUI**. It provides tools for platform admins.
+The Admin Panel provides management tools for platform admins, also built with Next.js and MUI for fast loading and rich interactions.
 
-**Admin Capabilities:**
+### Admin Capabilities
 
 - Manage products, users, orders, settings
 - View platform-wide orders and stats
 
-**Structure:**
+### Structure
 
 ```
 /admin
@@ -121,8 +138,6 @@ The **admin panel** is also built with **Next.js** and **MUI**. It provides tool
 │   ├── types/            # TypeScript Types
 │   ├── middleware.ts     # Middlewares
 ```
-
-Type definitions are shared from: `./packages/wexcommerce-types`
 
 ## Shared Packages
 

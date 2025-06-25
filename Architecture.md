@@ -58,9 +58,9 @@ Uses **JWT** for authentication with public and private routes. Middlewares are 
 │   ├── lang/             # i18n translations
 │   ├── middlewares/      # Auth, error handling, etc.
 │   ├── models/           # Mongoose models
+│   ├── payment/          # Stripe, PayPal, and payment integration handlers
 │   ├── routes/           # Express route handlers
-│   ├── stripe.ts         # Stripe logic
-│   ├── paypal.ts         # PayPal logic
+│   ├── setup/            # Setup and reset scripts
 │   ├── app.ts            # App instance
 │   └── index.ts          # API bootstrap
 ├── __tests__/            # Jest unit tests

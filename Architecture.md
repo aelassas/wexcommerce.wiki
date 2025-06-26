@@ -1,8 +1,8 @@
 This section provides a comprehensive overview of the **wexCommerce platform architecture**, covering:
 
-- ✅ Backend (Backend server)
-- 💻 Frontend (Customer Web App)
-- 🛠️ Admin Panel (Admin Dashboard)
+- Backend (Backend server)
+- Frontend (Customer Web App)
+- Admin Panel (Admin Dashboard)
 
 wexCommerce is built using modern technologies with a strong emphasis on **TypeScript**, scalability, modularity, and developer experience.
 
@@ -162,11 +162,11 @@ These packages are used across backend, frontend, and admin panel for consistenc
 
 ## Architecture Principles
 
-- ✅ Modularity: Each component is cleanly separated and easy to maintain.
-- 🧠 Type-Safety: Powered by TypeScript, with shared types and validation.
-- 🔁 Reusability: Core logic is abstracted into shared packages.
-- 🌍 Internationalization: Supports multiple languages with i18n.
-- 🔒 Security: Enforced via JWT, role-based access, and validation layers.
+- Modularity: Each component is cleanly separated and easy to maintain.
+- Type-Safety: Powered by TypeScript, with shared types and validation.
+- Reusability: Core logic is abstracted into shared packages.
+- Internationalization: Supports multiple languages with i18n.
+- Security: Enforced via JWT, role-based access, and validation layers.
 
 ## Docker & Development Environment
 
@@ -222,7 +222,7 @@ This scale reflects:
 
 Despite the size, the monorepo structure and strong architectural guidelines ensure the codebase remains organized, maintainable, and contributor-friendly.
 
-## 🚀 Production Readiness
+## Production Readiness
 
 wexCommerce is designed for real-world use in production environments. It includes:
 

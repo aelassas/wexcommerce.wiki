@@ -6,6 +6,24 @@ wexCommerce is free and open source. wexCommerce is licensed under the [MIT Lice
 
 There are no locked or restricted features. If you deploy wexCommerce on your server, you can access all features available.
 
+## Can people use wexCommerce for commercial needs? Any licensing caveats?
+
+Yes, wexCommerce is licensed under the MIT License, which means you can absolutely use it for commercial purposes.
+
+✅ You can:
+
+* Use it in commercial and proprietary products
+* Modify and adapt the code as you need
+* Distribute your modified or original version
+* Use it privately or publicly
+
+⚠️ Caveats:
+
+* You must include the original license and copyright notice in your distribution
+* There is no warranty—you use it at your own risk (this clause protects open-source maintainers from liability while allowing users full freedom to use the software)
+
+There are no other restrictions. It's a very permissive and business-friendly license.
+
 ## Is there a link to make donations?
 
 Yes, of course. You can donate through [GitHub Sponsorship](https://github.com/sponsors/aelassas) (one-time or monthly), [PayPal](https://www.paypal.me/aelassaspp), or [Buy Me a Coffee](https://buymeacoffee.com/aelassas). Even a simple star on the [GitHub repository](https://github.com/aelassas/wexcommerce) helps spread the word and is greatly appreciated.

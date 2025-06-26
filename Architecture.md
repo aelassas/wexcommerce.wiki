@@ -200,7 +200,7 @@ For more information, checkout [Docker documentation](https://github.com/aelassa
 
 - Optimized Dockerfiles for each component (backend, frontend, admin panel).
 - Production builds are minified and served using lightweight Node or static servers (e.g., nginx for frontend).
-- Environment variables are injected securely via `.env.production`.
+- Environment variables are injected securely via `.env.docker`.
 
 Docker Compose handles orchestration in production using `docker-compose.yml`.
 ```bash

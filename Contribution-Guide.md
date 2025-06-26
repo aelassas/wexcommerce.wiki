@@ -1,3 +1,5 @@
+## Contribution Guide
+
 Welcome to the **wexCommerce** Contribution Guide!  
 
 We appreciate your interest in contributing to wexCommerce. This guide will help you get started, follow best practices, and make your contributions smooth and effective.

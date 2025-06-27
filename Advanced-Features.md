@@ -1,3 +1,9 @@
+## Table Of Contents
+   1. [Security Practices](https://github.com/aelassas/wexcommerce/wiki/Advanced-Features#security-practices)
+   1. [Monitoring & Logging](https://github.com/aelassas/wexcommerce/wiki/Advanced-Features#monitoring--logging)
+   1. [Deployment & Hosting](https://github.com/aelassas/wexcommerce/wiki/Advanced-Features#deployment--hosting)
+   1. [Analytics & Tracking](https://github.com/aelassas/wexcommerce/wiki/Advanced-Features#analytics--tracking)
+
 ## Security Practices
 
 wexCommerce prioritizes security across all layers of the platform:

@@ -1,3 +1,21 @@
+## Table Of Contents
+   1. [Overall Architecture](https://github.com/aelassas/wexcommerce/wiki/Architecture#overall-architecture)
+   1. [Technologies Overview](https://github.com/aelassas/wexcommerce/wiki/Architecture#technologies-overview)
+   1. [Platform Highlights](https://github.com/aelassas/wexcommerce/wiki/Architecture#platform-highlights)
+   1. [TypeScript Across the Stack](https://github.com/aelassas/wexcommerce/wiki/Architecture#typescript-across-the-stack)
+   1. [Backend](https://github.com/aelassas/wexcommerce/wiki/Architecture#backend)
+   1. [Frontend](https://github.com/aelassas/wexcommerce/wiki/Architecture#frontend)
+   1. [Admin Panel](https://github.com/aelassas/wexcommerce/wiki/Architecture#admin-panel)
+   1. [Shared Packages](https://github.com/aelassas/wexcommerce/wiki/Architecture#shared-packages)
+   1. [Architecture Principles](https://github.com/aelassas/wexcommerce/wiki/Architecture#architecture-principles)
+   1. [Docker & Development Environment](https://github.com/aelassas/wexcommerce/wiki/Architecture#docker--development-environment)
+   1. [Codebase Overview](https://github.com/aelassas/wexcommerce/wiki/Architecture#codebase-overview)
+   1. [Production Readiness](https://github.com/aelassas/wexcommerce/wiki/Architecture#-production-readiness)
+   1. [Git Pre-commit Checks with Husky](https://github.com/aelassas/wexcommerce/wiki/Architecture#git-pre-commit-checks-with-husky)
+   1. [Continuous Integration (CI)](https://github.com/aelassas/wexcommerce/wiki/Architecture#continuous-integration-ci)
+
+
+## Overall Architecture
 This section provides a comprehensive overview of the **wexCommerce platform architecture**, covering:
 
 - Backend (Backend server)

@@ -18,8 +18,8 @@ Sentry integration is optional and controlled by environment variables in the ba
 
 ### Update your `backend/.env`:
 ```env
-BC_ENABLE_SENTRY=true
-BC_SENTRY_DSN_BACKEND=https://your_dsn@o0.ingest.sentry.io/your_project_id
+WC_ENABLE_SENTRY=true
+WC_SENTRY_DSN_BACKEND=https://your_dsn@o0.ingest.sentry.io/your_project_id
 ```
 
 Do not commit the real DSN to version control.
@@ -27,7 +27,7 @@ Do not commit the real DSN to version control.
 
 ## How It Works
 
-- When `BC_ENABLE_SENTRY=true` and `BC_SENTRY_DSN_BACKEND` is defined, the backend initializes Sentry at startup.
+- When `WC_ENABLE_SENTRY=true` and `WC_SENTRY_DSN_BACKEND` is defined, the backend initializes Sentry at startup.
 - Runtime errors (especially in `try/catch` blocks or unhandled routes) are automatically reported to Sentry.
 - The integration complements the existing Winston-based logging system.
 
@@ -37,10 +37,10 @@ Do not commit the real DSN to version control.
 
 To verify Sentry is working:
 
-1. Temporarily set `BC_ENABLE_SENTRY=true` and use a real DSN.
+1. Temporarily set `WC_ENABLE_SENTRY=true` and use a real DSN.
 2. Trigger an error in a controller:
 ```js
-   throw new Error('Test Sentry integration')
+throw new Error('Test Sentry integration')
 ```
 3. Check your Sentry dashboard under **Issues**.
 
@@ -49,8 +49,8 @@ To verify Sentry is working:
 ## Notes
 
 - Sentry is only enabled if both:
-  - `BC_ENABLE_SENTRY=true`
-  - `BC_SENTRY_DSN_BACKEND` is set
+  - `WC_ENABLE_SENTRY=true`
+  - `WC_SENTRY_DSN_BACKEND` is set
 - You can safely use wexCommerce without Sentry if you prefer other monitoring solutions.
 
 

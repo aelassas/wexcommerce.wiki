@@ -162,14 +162,17 @@ WC_SENTRY_TRACES_SAMPLE_RATE=1.0 # Tracing sample rate: 1.0 = 100%, 0.1 = 10%, 0
 You must configure the following options:
 ```env
 WC_DB_URI=mongodb://127.0.0.1:27017/wexcommerce?authSource=admin&appName=wexcommerce
+WC_COOKIE_SECRET=COOKIE_SECRET
+WC_AUTH_COOKIE_DOMAIN=localhost
+WC_ADMIN_HOST=http://localhost:8005/
+WC_FRONTEND_HOST=http://localhost:8006/
+WC_JWT_SECRET=JWT_SECRET
 WC_SMTP_HOST=in-v3iljet.com
 WC_SMTP_PORT=587
 WC_SMTP_USER=USER
 WC_SMTP_PASS=PASSWORD
 WC_SMTP_FROM=admin@wexcommerce.com
 WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
-WC_ADMIN_HOST=http://localhost:8001/
-WC_FRONTEND_HOST=http://localhost/
 WC_WEBSITE_NAME=wexCommerce
 ```
 

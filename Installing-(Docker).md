@@ -104,28 +104,41 @@ volumes:
   backend_logs:
 ```
 4. Create `./backend/.env.docker`:
-```
-NODE_ENV=development
+```env
+# General
+NODE_ENV=production
+
+# Backend server
 WC_PORT=4005
 WC_HTTPS=false
 WC_PRIVATE_KEY=/etc/ssl/wexcommerce.key
 WC_CERTIFICATE=/etc/ssl/wexcommerce.crt
-WC_DB_URI=mongodb://admin:PASSWORD@mongo:27017/wexcommerce?authSource=admin&appName=wexcommerce
+
+# MongoDB
+WC_DB_URI="mongodb://admin:admin@mongo:27017/wexcommerce?authSource=admin&appName=wexcommerce"
 WC_DB_SSL=false
 WC_DB_SSL_KEY=/etc/ssl/wexcommerce.key
 WC_DB_SSL_CERT=/etc/ssl/wexcommerce.crt
 WC_DB_SSL_CA=/etc/ssl/wexcommerce.ca.pem
 WC_DB_DEBUG=false
+
+# Auth
 WC_COOKIE_SECRET=COOKIE_SECRET
 WC_AUTH_COOKIE_DOMAIN=localhost
+WC_ADMIN_HOST=http://localhost:8001/
+WC_FRONTEND_HOST=http://localhost:8080/
 WC_JWT_SECRET=JWT_SECRET
 WC_JWT_EXPIRE_AT=86400
 WC_TOKEN_EXPIRE_AT=86400
+
+# Email (SMTP)
 WC_SMTP_HOST=in-v3iljet.com
 WC_SMTP_PORT=587
 WC_SMTP_USER=USER
-WC_SMTP_PASS=PASSWORD
+WC_SMTP_PASS="PASSWORD"
 WC_SMTP_FROM=admin@wexcommerce.com
+
+# CDN (File storage)
 WC_CDN_ROOT=/var/www/cdn
 WC_CDN_USERS=/var/www/cdn/wexcommerce/users
 WC_CDN_TEMP_USERS=/var/www/cdn/wexcommerce/temp/users
@@ -133,24 +146,44 @@ WC_CDN_CATEGORIES=/var/www/cdn/wexcommerce/categories
 WC_CDN_TEMP_CATEGORIES=/var/www/cdn/wexcommerce/temp/categories
 WC_CDN_PRODUCTS=/var/www/cdn/wexcommerce/products
 WC_CDN_TEMP_PRODUCTS=/var/www/cdn/wexcommerce/temp/products
-WC_ADMIN_HOST=http://localhost:8001/
-WC_FRONTEND_HOST=http://localhost/
+
+# Localization
 WC_DEFAULT_LANGUAGE=en
-WC_DEFAULT_CURRENCY=$
+WC_DEFAULT_CURRENCY=\$
 WC_DEFAULT_STRIPE_CURRENCY=USD
+
+# Stripe
 WC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 WC_STRIPE_SESSION_EXPIRE_AT=82800
+
+# PayPal
 WC_PAYPAL_SANDBOX=true
 WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+
+# Admin
 WC_ADMIN_EMAIL=admin@wexcommerce.com
+
+# Google reCAPTCHA
 WC_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+
+# Misc
 WC_WEBSITE_NAME=wexCommerce
-WC_IPINFO_API_KEY=IPINFO_API_KEY # required for more than 1000 requests/day
-WC_IPINFO_DEFAULT_COUNTRY=US # ISO 3166-1 alpha-2 (two-letter country code)
+
+# IPInfo (Geo lookup)
+WC_IPINFO_API_KEY=IPINFO_API_KEY # Required for more than 1000 requests/day
+WC_IPINFO_DEFAULT_COUNTRY=US
+
+# Language cleanup job
+WC_BATCH_SIZE=1000 # Number of documents to process per batch when deleting obsolete language values
+
+# Sentry (Error monitoring & performance tracing)
+WC_ENABLE_SENTRY=false # Set to true to enable Sentry
+WC_SENTRY_DSN_BACKEND=https://your_dsn@o0.ingest.sentry.io/your_project_id # Your backend DSN (keep this secret)
+WC_SENTRY_TRACES_SAMPLE_RATE=1.0 # Tracing sample rate: 1.0 = 100%, 0.1 = 10%, 0 = disabled
 ```
 Set the following settings:
-```
+```env
 WC_DB_URI=mongodb://admin:PASSWORD@mongo:27017/wexcommerce?authSource=admin&appName=wexcommerce
 WC_SMTP_HOST=in-v3iljet.com
 WC_SMTP_PORT=587
@@ -161,23 +194,23 @@ WC_WEBSITE_NAME=wexCommerce
 ```
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set:
-```
+```env
 WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 WC_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 ```
 
 If you want to test PayPal in sandbox mode, leave:
-```
+```env
 WC_PAYPAL_SANDBOX=true
 ```
 
 If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
-```
+```env
 WC_PAYPAL_SANDBOX=false
 ```
 
 5. Create `./admin/.env.docker`:
-```
+```env
 NEXT_PUBLIC_WC_SERVER_API_HOST=http://wc-backend:4005
 NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
@@ -188,7 +221,7 @@ NEXT_PUBLIC_WC_CDN_PRODUCTS=http://localhost/cdn/wexcommerce/products
 NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=http://localhost/cdn/wexcommerce/temp/products
 ```
 6. Create `./frontend/.env.docker`:
-```
+```env
 NEXT_PUBLIC_WC_SERVER_API_HOST=http://wc-backend:4005
 NEXT_PUBLIC_WC_CLIENT_API_HOST=http://localhost:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
@@ -212,7 +245,7 @@ NEXT_PUBLIC_WC_CONTACT_EMAIL=info@wexcommerce.io
 For Google Auth, you need to create OAuth 2.0 client ID and add your domains [here](https://console.cloud.google.com/apis/credentials) and set `NEXT_PUBLIC_WC_GG_APP_ID`. Do the samething for `NEXT_PUBLIC_WC_APPLE_ID` [here](https://developer.apple.com/account/resources/) and `NEXT_PUBLIC_WC_FB_APP_ID` [here](https://developers.facebook.com/apps/).
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set this:
-```
+```env
 NEXT_PUBLIC_WC_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
 NEXT_PUBLIC_WC_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 ```
@@ -248,7 +281,7 @@ Copy your private key `wexcommerce.key` and your certificate `wexcommerce.crt` i
 
 ### Backend
 For the backend server, update `./backend/.env.docker` as follows to enable SSL:
-```
+```env
 WC_HTTPS=true
 WC_PRIVATE_KEY=/etc/ssl/wexcommerce.key
 WC_CERTIFICATE=/etc/ssl/wexcommerce.crt
@@ -258,7 +291,7 @@ WC_FRONTEND_HOST=https://domain.com/
 
 ### Admin Panel
 For the admin panel, update the following options in `./admin/.env.docker`:
-```
+```env
 NEXT_PUBLIC_WC_CLIENT_API_HOST=https://domain.com:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
 NEXT_PUBLIC_WC_CDN_USERS=https://domain.com/cdn/wexcommerce/users
@@ -269,7 +302,7 @@ NEXT_PUBLIC_WC_CDN_TEMP_PRODUCTS=https://domain.com/cdn/wexcommerce/temp/product
 ```
 
 Then, update `./admin/nginx/nginx.conf` as follows to enable SSL:
-```
+```nginx
 server
 {
     listen 8001 ssl;
@@ -302,7 +335,7 @@ server
 
 ### Frontend
 For the frontend, update the following options in `./frontend/.env.docker`:
-```
+```env
 NEXT_PUBLIC_WC_CLIENT_API_HOST=https://domain.com:4005
 NEXT_PUBLIC_WC_PAGE_SIZE=30
 NEXT_PUBLIC_WC_CDN_USERS=https://domain.com/cdn/wexcommerce/users
@@ -318,7 +351,7 @@ NEXT_PUBLIC_WC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 ```
 
 Then, update `./frontend/nginx.conf` as follows to enable SSL:
-```
+```nginx
 server {
     listen 80;
     return 301 https://$host$request_uri;

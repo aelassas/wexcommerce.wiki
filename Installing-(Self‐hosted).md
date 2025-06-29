@@ -382,7 +382,7 @@ sudo nano /etc/nginx/sites-available/default
 ```
 
 Change the configuration as follows (NGINX reverse proxy):
-```
+```nginx
 #
 # redirect http to https
 #

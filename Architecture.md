@@ -88,8 +88,9 @@ The backend also includes setup scripts for data seeding, environment configurat
 
 ### Core Entry Points
 
-- `src/index.ts`: Entry point and server bootstrap
 - `src/app.ts`: Express app creation, middleware registration
+- `src/index.ts`: Entry point and server bootstrap
+- `src/instrument.ts`: Sentry integration and initialization
 - `src/payment/stripe.ts`: Stripe integration (checkout, webhooks)
 - `src/payment/paypal.ts`: PayPal integration
 

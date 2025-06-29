@@ -20,6 +20,7 @@ Sentry integration is optional and controlled by environment variables in the ba
 ```env
 WC_ENABLE_SENTRY=true
 WC_SENTRY_DSN_BACKEND=https://your_dsn@o0.ingest.sentry.io/your_project_id
+WC_SENTRY_TRACES_SAMPLE_RATE=0.1 # Adjust the sample rate as needed, 0.1 means 10% of transactions will be sent to Sentry
 ```
 
 Do not commit the real DSN to version control.
@@ -29,6 +30,7 @@ Do not commit the real DSN to version control.
 
 - When `WC_ENABLE_SENTRY=true` and `WC_SENTRY_DSN_BACKEND` is defined, the backend initializes Sentry at startup.
 - Runtime errors (especially in `try/catch` blocks or unhandled routes) are automatically reported to Sentry.
+- When `WC_SENTRY_TRACES_SAMPLE_RATE` is set transactions will be sent to Sentry. Set to `0` to disable tracing. 0.1 means 10% of transactions will be sent to Sentry. 1 means 100% of transactions will be sent to Sentry. We recommend adjusting this value in production.
 - The integration complements the existing Winston-based logging system.
 
 
@@ -57,7 +59,6 @@ throw new Error('Test Sentry integration')
 
 ## Related Files
 
-- `config/sentry.ts` - Sentry integration and centralized config module
-- `config/logger.ts` - Automatically reports errors to Sentry if enabled
-- `app.ts` - Sentry Express middleware is attached if enabled
-- `index.ts` - Sentry is initialized if enabled
+- `backend/src/instrument.ts` - Sentry integration and initialization
+- `backend/src/app.ts` - Sentry Express middleware is attached if enabled
+- `backend/src/config/logger.ts` - Automatically reports errors to Sentry if enabled

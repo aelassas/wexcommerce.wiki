@@ -10,6 +10,8 @@ npm install
 npm test
 ```
 
+Unit tests are written in `./backend/__tests__/` folder.
+
 ## Coverage
 Once you run unit tests, a coverage report is automatically built in:
 ```

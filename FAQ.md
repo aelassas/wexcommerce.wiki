@@ -8,7 +8,7 @@ There are no locked or restricted features. If you deploy wexCommerce on your se
 
 ## Can people use wexCommerce for commercial needs? Any licensing caveats?
 
-Yes, wexCommerce is licensed under the MIT License, which means you can absolutely use it for commercial purposes.
+wexCommerce is licensed under the MIT License, which means you can absolutely use it for commercial purposes.
 
 You can:
 

@@ -22,8 +22,6 @@ This section provides a comprehensive overview of the **wexCommerce platform arc
 - Frontend (Customer Web App)
 - Admin Panel (Admin Dashboard)
 
-wexCommerce is built using modern technologies with a strong emphasis on **TypeScript**, scalability, modularity, and developer experience.
-
 ## Technologies Overview
 
 | Component      | Technologies Used                                              |
@@ -79,6 +77,10 @@ In addition to core CRUD operations, the backend also handles:
 - Multi-language support through dynamic i18n content
 
 The backend also includes setup scripts for data seeding, environment configuration, and test coverage to streamline development, testing, and deployment.
+
+The backend uses a fat controller mvc architecture. It keeps things simple at the beginning by putting most of the logic (including MongoDB queries) directly in the controllers. This approach is common and often used for small projects built with mern stack. As project will grow, it's not ideal. The backend is planned to be refactored into a modular layered architecture with a repository layer for db, a service layer for business logic, controller for http, and a validation layer with zod and express middleware.
+
+For now, there are only integration tests. Once the refactor starts, the tests will be updated and unit tests added for the repository and service layers.
 
 ### Security
 

@@ -111,7 +111,7 @@ The backend also includes setup scripts for data seeding, environment configurat
 │   ├── app.ts            # App instance
 │   └── index.ts          # API bootstrap
 │   └── instrument.ts     # Sentry integration and initialization
-├── __tests__/            # Jest unit tests
+├── __tests__/            # Jest integration tests
 ```
 
 ## Frontend
@@ -336,7 +336,7 @@ This workflow helps maintain consistency and guarantees that the entire project 
 ### Test Workflow
 
 - **File:** [.github/workflows/test.yml](https://github.com/aelassas/wexcommerce/blob/main/.github/workflows/test.yml)
-- **Purpose:** Runs all unit tests using Jest.
+- **Purpose:** Runs all integration tests using Jest.
 
 **What it does:**
 - Installs dependencies

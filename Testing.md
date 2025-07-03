@@ -1,8 +1,8 @@
 This page covers the testing strategy and practices used in wexCommerce to ensure code quality, stability, and reliability across all components.
 
-## Unit Tests and Coverage
+## Integration Tests and Coverage
 
-- wexCommerce uses Jest as the primary testing framework for unit tests across backend.
+- wexCommerce uses Jest as the primary testing framework for integration tests across backend.
 - Tests cover critical business logic, API endpoints, and utilities.
 - Backend test coverage is maintained above 80% to ensure robust functionality.
 - Coverage reports are automatically uploaded to **Coveralls** and **Codecov**, providing clear visibility of test quality:
@@ -11,7 +11,7 @@ This page covers the testing strategy and practices used in wexCommerce to ensur
 
 If coverage upload fails during CI, the workflow still succeeds but the repository owner is notified automatically via email through the creation of a hidden issue on GitHub. This ensures awareness without blocking deployments.
 
-You can find more details about unit tests [here](https://github.com/aelassas/wexcommerce/wiki/Unit-Tests-and-Coverage).
+You can find more details about integration tests [here](https://github.com/aelassas/wexcommerce/wiki/Integration-Tests-and-Coverage).
 
 ## Manual Tests
 

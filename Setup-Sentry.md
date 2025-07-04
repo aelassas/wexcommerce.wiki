@@ -59,6 +59,6 @@ throw new Error('Test Sentry integration')
 
 ## Related Files
 
-- `backend/src/instrument.ts` - Sentry integration and initialization
+- `backend/src/monitoring/instrument.ts` - Sentry integration and initialization
 - `backend/src/app.ts` - Sentry Express middleware is attached if enabled
 - `backend/src/config/logger.ts` - Automatically reports errors to Sentry if enabled

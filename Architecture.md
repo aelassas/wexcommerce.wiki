@@ -101,7 +101,6 @@ For now, there are only integration tests. Once the refactor starts, the tests w
 ```
 /backend
 ├── src/
-│   ├── common/           # common utilities
 │   ├── config/           # Environment configs
 │   ├── controllers/      # Business logic
 │   ├── lang/             # i18n translations
@@ -110,6 +109,7 @@ For now, there are only integration tests. Once the refactor starts, the tests w
 │   ├── payment/          # Stripe, PayPal, and payment integration handlers
 │   ├── routes/           # Express route handlers
 │   ├── setup/            # Setup and reset scripts
+│   ├── utils/            # Common utilities
 │   ├── app.ts            # App instance
 │   └── index.ts          # API bootstrap
 │   └── instrument.ts     # Sentry integration and initialization
@@ -133,7 +133,6 @@ The Frontend Web App is built with Next.js and MUI, offering a smooth shopping e
 /frontend
 ├── src/
 │   ├── app/              # Route-level pages
-│   ├── common/           # Common utilities
 │   ├── components/       # Reusable UI components
 │   ├── config/           # Environment configs
 │   ├── context/          # React Contexts
@@ -141,6 +140,7 @@ The Frontend Web App is built with Next.js and MUI, offering a smooth shopping e
 │   ├── lang/             # localization
 │   ├── styles/           # CSS
 │   ├── types/            # TypeScript Types
+│   ├── utils/            # Common utilities
 │   ├── middleware.ts     # Middlewares
 ```
 
@@ -159,7 +159,6 @@ The Admin Panel provides management tools for platform admins, also built with N
 /admin
 ├── src/
 │   ├── app/              # Route-level pages
-│   ├── common/           # Common utilities
 │   ├── components/       # Reusable UI components
 │   ├── config/           # Environment configs
 │   ├── context/          # React Contexts
@@ -167,6 +166,7 @@ The Admin Panel provides management tools for platform admins, also built with N
 │   ├── lang/             # localization
 │   ├── styles/           # CSS
 │   ├── types/            # TypeScript Types
+│   ├── utils/            # Common utilities
 │   ├── middleware.ts     # Middlewares
 ```
 

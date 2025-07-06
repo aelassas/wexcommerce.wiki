@@ -2,7 +2,7 @@
 
 From the frontend, customers can browse products, add them to their cart, and complete purchases with various payment methods including Credit Card, PayPal, Google Pay, Apple Pay, Link, Cash on Delivery, and Wire Transfer. They can register or log in using Google, Facebook, Apple, or Email, and view their order history and track their deliveries.
 
-![Frontend](https://wexcommerce.github.io/content/frontend-0-tiny.png)
+![Frontend](https://wexcommerce.github.io/content/cover.png)
 ![Frontend](https://wexcommerce.github.io/content/frontend-1.png)
 ![Frontend](https://wexcommerce.github.io/content/frontend-7-bis.png)
 ![Frontend](https://wexcommerce.github.io/content/frontend-8-bis.png)

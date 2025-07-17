@@ -72,11 +72,11 @@ git checkout my-custom-feature
 git merge main
 ```
 
-This way, your feature branch stays up to date with the official project without losing your changes.
+This way, your feature branch stays up to date with the official repository without losing your changes.
 
 ## 7. Creating a Pull Request
 
-If you've made changes to your fork and want to contribute them back to the main project:
+If you've made changes to your fork and want to contribute them back to the main repository:
 
 1. **Push your branch to your GitHub fork:**
    ```bash
@@ -89,4 +89,4 @@ If you've made changes to your fork and want to contribute them back to the main
 
 4. Include a clear title and description explaining what your PR changes or fixes.
 
-Once submitted, your PR will be reviewed, and if everything looks good, it can be merged into the official project.
+Once submitted, your PR will be reviewed, and if everything looks good, it can be merged into the official repository.

@@ -76,7 +76,7 @@ This way, your feature branch stays up to date with the official repository with
 
 ## 7. Creating a Pull Request
 
-If you've made changes to your fork and want to contribute them back to the main repository:
+If you've made changes to your fork and want to contribute them back to the official repository:
 
 1. **Push your branch to your GitHub fork:**
    ```bash

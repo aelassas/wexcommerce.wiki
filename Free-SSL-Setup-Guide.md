@@ -25,7 +25,7 @@ sudo ln -s /snap/bin/certbot /usr/bin/certbot
 ```
 
 ## Generate Your Certificate
-Run the following command to generate SSL certificates for your domain:
+Run the following command to generate and install an SSL certificate using Certbot with NGINX:
 
 ```bash
 sudo certbot --nginx -d domain.com -d www.domain.com -d admin.domain.com --redirect --non-interactive --agree-tos --email your-email@example.com --keep-until-expiring
@@ -34,11 +34,11 @@ sudo certbot --nginx -d domain.com -d www.domain.com -d admin.domain.com --redir
 * Replace `domain.com` with your domain.
 * Replace `your-email@example.com` with your email.
 
-Your frontend will be available at https://domain.com
+Your frontend will be accessible at https://domain.com
 
-The admin panel will be available at https://admin.domain.com
+Your admin panel will be accessible at https://admin.domain.com
 
-Configure NGINX for https redirect. Create or update your NGINX config with the following to handle Let's Encrypt challenges and enforce HTTPS:
+To ensure HTTP requests are redirected to HTTPS and to allow Let's Encrypt challenges, add the following NGINX configuration:
 ```nginx
 server {
     listen 80;

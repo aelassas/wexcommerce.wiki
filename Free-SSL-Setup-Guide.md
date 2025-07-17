@@ -89,9 +89,9 @@ sudo crontab -e
 
 Add the following cron job:
 ```bash
-00 00,12 * * * certbot renew --post-hook "systemctl restart nginx movinin"
+00 00,12 * * * certbot renew --post-hook "systemctl restart nginx wexcommerce"
 ```
-This cron job is scheduled to run Certbot twice daily and restart the `nginx` and `movinin` services if certificates are renewed. It runs at 00:00 and 12:00 every day.
+This cron job is scheduled to run Certbot twice daily and restart the `nginx` and `wexcommerce` services if certificates are renewed. It runs at 00:00 and 12:00 every day.
 
 ## You're All Set!
 

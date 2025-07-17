@@ -14,6 +14,7 @@
 1. [Setup Stripe](https://github.com/aelassas/wexcommerce/wiki/Setup-Stripe)  
 1. [Run from Source](https://github.com/aelassas/wexcommerce/wiki/Run-from-Source)  
 1. [Run from Source (Docker)](https://github.com/aelassas/wexcommerce/wiki/Run-from-Source-(Docker))  
+1. [Fork, Customize, and Sync](https://github.com/aelassas/wexcommerce/wiki/Fork,-Customize,-and-Sync)
 1. [Demo Database](https://github.com/aelassas/wexcommerce/wiki/Demo-Database)  
    1. [Windows, Linux and macOS](https://github.com/aelassas/wexcommerce/wiki/Demo-Database#windows-linux-and-macos)  
    1. [Docker](https://github.com/aelassas/wexcommerce/wiki/Demo-Database#docker)  

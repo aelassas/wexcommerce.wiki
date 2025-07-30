@@ -1,5 +1,3 @@
-# Fork, Customize, and Sync
-
 This guide shows you how to fork the wexCommerce repository, make your own changes, and keep your version up to date with the official repository.
 
 

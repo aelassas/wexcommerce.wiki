@@ -12,6 +12,8 @@ From the frontend, customers can browse products, add them to their cart, and co
 
 From the admin panel, admins can manage products, categories, orders, payments, customers, and general store settings such as default language, currency, delivery and shipping options, and accepted payment methods.
 
+Use the sidebar to browse installation guides, configuration options, and more.
+
 ## Features
 
 ### Commerce Management

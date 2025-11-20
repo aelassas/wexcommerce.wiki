@@ -180,6 +180,7 @@ Run the backend server:
 ```bash
 cd ./backend
 npm install
+npm run setup
 npm run dev
 ```
 

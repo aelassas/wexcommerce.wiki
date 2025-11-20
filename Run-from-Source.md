@@ -259,8 +259,8 @@ npm run dev
 
 5. Configure http://localhost:4005/cdn
 
-* On Windows, create`C:\inetpub\wwwroot\cdn\wexcommerce` folder and add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn`.
-* On Linux, create `/var/www/cdn` folder and add full access permissions to the user who is running BookCars API on `/var/www/cdn`.
+* On Windows, create`C:\inetpub\wwwroot\cdn\wexcommerce` folder and add full access permissions to the user who is running wexCommerce backend on `C:\inetpub\wwwroot\cdn`.
+* On Linux, create `/var/www/cdn` folder and add full access permissions to the user who is running wexCommerce backend on `/var/www/cdn`.
 <!--
 6. Create an admin user from http://localhost:8005/sign-up
 -->

@@ -2,7 +2,7 @@ Below are the instructions to run wexCommerce from code.
 
 # Prerequisites
 
-1. Install [git](https://github.com/git-guides/install-git), [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall), [NGINX](https://ubuntu.com/tutorials/install-and-configure-nginx#1-overview) or [IIS](https://www.iis.net/), [MongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/install/). If you want to use [MongoDB Atlas](https://www.mongodb.com/atlas/database), you can skip installing and configuring MongoDB.
+1. Install [git](https://github.com/git-guides/install-git), [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall), [MongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/install/). If you want to use [MongoDB Atlas](https://www.mongodb.com/atlas/database), you can skip installing and configuring MongoDB.
 
 2. Configure MongoDB:
 ```
@@ -259,9 +259,9 @@ npm run dev
 
 5. Configure http://localhost:4005/cdn
 
-* On Windows, create`C:\inetpub\wwwroot\cdn\bookcars` folder and add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn`.
+* On Windows, create`C:\inetpub\wwwroot\cdn\wexcommerce` folder and add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn`.
 * On Linux, create `/var/www/cdn` folder and add full access permissions to the user who is running BookCars API on `/var/www/cdn`.
-
+<!--
 6. Create an admin user from http://localhost:8005/sign-up
-
+-->
 You can change language and currency from settings page in the backend.

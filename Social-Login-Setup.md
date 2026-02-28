@@ -35,11 +35,15 @@ To enable Google Sign-In:
 2. Create a new **OAuth 2.0 Client ID** under **APIs & Services > Credentials**.
 3. Choose **Web Application** as the application type.
 4. Add your **authorized JavaScript origins** and **redirect URIs** (e.g., `https://yourdomain.com`).
-5. Copy the **Client ID** and set it in your `frontend/.env` file:
+5. Copy the **Client ID** and set it in your `backend/.env` file:
+   ```env
+   WC_GOOGLE_CLIENT_ID=your-google-client-id
+   ```
+6. Copy the **Client ID** and set it in your `frontend/.env` file:
    ```env
    NEXT_PUBLIC_WC_GG_APP_ID=your-google-client-id
    ```
-6. Make sure the OAuth consent screen is properly configured and published for external use.
+7. Make sure the OAuth consent screen is properly configured and published for external use.
 
 #### 2. Apple Authentication
 
@@ -52,12 +56,16 @@ To enable Apple Sign-In:
    - Add a return URL (e.g., `https://yourdomain.com/apple/callback`).
 4. Generate a **key** for the service:
    - Save your **Client ID**, **Team ID**, **Key ID**, and **Private Key (.p8 file)**.
-5. Set the Apple Service ID in your `frontend/.env` file:
+5. Set the Apple Service ID in your `backend/.env` file:
+   ```env
+   WC_APPLE_CLIENT_ID=your-apple-service-id
+   ```
+6. Set the Apple Service ID in your `frontend/.env` file:
    ```env
    NEXT_PUBLIC_WC_APPLE_ID=your-apple-service-id
    ```
-6. You may need to configure backend Apple token verification using the private key.
-7. Open `frontend/src/components/SocialLogin.tsx` and set `apple` to `true`:
+7. You may need to configure backend Apple token verification using the private key.
+8. Open `frontend/src/components/SocialLogin.tsx` and set `apple` to `true`:
 ```tsx
 const SocialLogin = ({
   facebook,
@@ -82,12 +90,17 @@ To enable Facebook Login:
    - Your **redirect URI** (e.g., `https://yourdomain.com/facebook/callback`)
    - Your **valid OAuth redirect URIs**
    - Your **app domain**
-5. Copy the **App ID** and set it in your `frontend/.env` file:
+5. Copy the **App ID** and **App Secret** then set them in your `backend/.env` file:
+   ```env
+   WC_FACEBOOK_APP_ID=your-facebook-app-id
+   WC_FACEBOOK_APP_SECRET=your-facebook-app-secret
+   ```
+6. Copy the **App ID** and set it in your `frontend/.env` file:
    ```env
    NEXT_PUBLIC_WC_FB_APP_ID=your-facebook-app-id
    ```
-6. Set the app to **Live Mode** to allow login from external users (non-admin/test users).
-7. Open `frontend/src/components/SocialLogin.tsx` and set `facebook` to `true`:
+7. Set the app to **Live Mode** to allow login from external users (non-admin/test users).
+8. Open `frontend/src/components/SocialLogin.tsx` and set `facebook` to `true`:
 ```tsx
 const SocialLogin = ({
   facebook = true,

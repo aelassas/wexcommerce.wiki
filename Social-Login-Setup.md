@@ -58,7 +58,7 @@ To enable Apple Sign-In:
    - Save your **Client ID**, **Team ID**, **Key ID**, and **Private Key (.p8 file)**.
 5. Set the Apple Service ID in your `backend/.env` file:
    ```env
-   WC_APPLE_CLIENT_ID=your-apple-service-id
+   WC_APPLE_CLIENT_ID_WEB=your-apple-service-id
    ```
 6. Set the Apple Service ID in your `frontend/.env` file:
    ```env

@@ -414,15 +414,8 @@ server
 	include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
 	ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
 
-	error_page 497 301 =307 https://$host:$server_port$request_uri;
-
 	access_log /var/log/nginx/wexcommerce.frontend.access.log;
 	error_log /var/log/nginx/wexcommerce.frontend.error.log;
-
-	#location /cdn
-	#{
-	#	alias /var/www/cdn;
-	#}
 
 	location /
 	{
@@ -430,13 +423,18 @@ server
 
 		proxy_http_version 1.1;
 		proxy_read_timeout 900;
+		proxy_redirect off;
 
 		proxy_set_header Upgrade $http_upgrade;
 		proxy_set_header Connection 'upgrade';
-		proxy_set_header Host $host:$server_port;
-		proxy_set_header X-Forwarded-Host $host:$server_port;
+		proxy_set_header Host $host;
+
+		proxy_set_header X-Forwarded-Host $host;
+
 		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 		proxy_set_header X-Real-IP $remote_addr;
+
+		proxy_set_header X-Forwarded-Proto $scheme;
 
 		proxy_cache_bypass $http_upgrade;
 	}

@@ -5,6 +5,7 @@
 1. [Why Use wexCommerce](https://github.com/aelassas/wexcommerce/wiki/Why-Use-wexCommerce)  
 1. [Advanced Features](https://github.com/aelassas/wexcommerce/wiki/Advanced-Features)  
 -->
+1. [Home](https://github.com/aelassas/wexcommerce/wiki)
 1. [Overview](https://github.com/aelassas/wexcommerce/wiki/Overview)
 1. [Software Architecture](https://github.com/aelassas/wexcommerce/wiki/Software-Architecture)  
 1. [Install Guide (Self-hosted)](https://github.com/aelassas/wexcommerce/wiki/Installing-(Self%E2%80%90hosted))  
